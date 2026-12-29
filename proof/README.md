@@ -1,6 +1,6 @@
 # Lean supplement to Polynomial relations among Williamson Runge–Kutta weights through order eleven
 
-Nicholas Oxford · 29 December 2026 · Release 1.0.0
+Nicholas Oxford · 29 December 2026 · Supplement to v1.0.0 with [subsequent proofs](../docs/post-release.md)
 
 ## Reproduction
 
@@ -11,7 +11,7 @@ lake exe cache get
 lake env bash check.sh
 ```
 
-The last command compiles the proofs in an empty temporary directory, reports axioms and theorem statements, then compiles and runs Minors.lean with the Lean native backend. The command also checks the six Rank modules and TreeAlgebra. Allow time for the native 1,808-row proof. For the theorem checks alone run `lake env bash check.sh --proofs-only`. See [recorded evidence](../evidence/) and [minors.txt](minors.txt). The single command `lean Williamson.lean` checks the basic identity and sixth-order model using only the standard library. Run the scripts with the adjacent data directory intact. The locked Mathlib revision is f897ebcf72cd16f89ab4577d0c826cd14afaafc7. A standard Lake build covers the core only. Use check.sh for the full verification including the six Rank modules and TreeAlgebra and the independent Minors program.
+The last command compiles the proofs in an empty temporary directory, reports axioms and theorem statements, then compiles and runs Minors.lean with the Lean native backend. Allow time for the native 1,808-row proof. For the theorem checks alone run `lake env bash check.sh --proofs-only`. See [recorded evidence](../evidence/) and [minors.txt](minors.txt). The single command `lean Williamson.lean` checks the basic identity and sixth-order model using only the standard library. Run the scripts with the adjacent data directory intact. The locked Mathlib revision is f897ebcf72cd16f89ab4577d0c826cd14afaafc7. A standard Lake build covers the core only. Use check.sh for the full verification including the rank and ideal proofs and the independent Minors program.
 
 ## What is proved
 
@@ -37,6 +37,11 @@ The last command compiles the proofs in an empty temporary directory, reports ax
 | MatrixRoot, RegularRoots | Matrix bounds imply the contraction hypotheses, unique regular real roots and a chart for the full solution set |
 | ScalarBox, Convolution, LowPowers, ScalarStep, ScalarSigns, BoxStability | Scalar recurrence, coefficient enclosures, origin cancellations, signs and actual axis intervals |
 | TreeRoots | Exact rooted-tree order and both stability bounds at the certified roots |
+| StageRank | Sharp threshold and open dense full-rank locus on the entire coefficient space |
+| RelationIdeal, ExactSpecialization, RationalElimination, RawIdeal | Kernel generators from solved equations and from the checked raw rows, with specialization at exact targets |
+| TableFlow, TableStep, TableOrder, OrderNecessity, OrderBoxes | Polynomial test systems, arbitrary-order necessity, and an explicit next-order failure |
+| FlowError, SmoothTaylor, TreeExpansion, Children, Directions, SeriesTaylor, SeriesStep, SeriesFlow, ClassicalOrder | Analytic remainder estimates and the classical one-step order criterion for every cut through eleven |
+| Shear, ShearSeparation, DirectShear | Exact conversion and separation of the five boxes in the given order |
 | Minors.lean | Separate compiled arithmetic check of all eleven modular minors |
 
 The main finite equivalence is Williamson.Certificate.order_reduction. At the largest truncation, order_eleven states that 1,808 distinct retained coordinates attain their exact targets if and only if all 3,047 coordinates do. This statement concerns the supplied tree table. The proof of polynomial_recovery constructs expressions whose variable type is restricted to retained entries. The syntax does not require expanding a large polynomial into monomials.
@@ -52,4 +57,4 @@ The general proofs report only standard Lean axioms. Finite calculations using n
 
 The proof of independence connects the natural-number rank implementation to the real derivative. The older machine-word executable serves as a cross-check. The new proof of tree completeness uses the inductive type and the finite closure test, independently of the count formula. The proof of exact_tree_order takes membership in the supplied tables as its only hypothesis. It connects the real coefficients, the inductive rooted-tree order equations and the scalar two-register recurrence. The theorem verified_chart treats the full coefficient space. See [real roots](../docs/box-verification.md) and [stability](../docs/numerical-audit.md). The Lean estimates are deliberately coarser than the numerical bounds in Table 4.
 
-The classical B-series criterion linking universal tree conditions to nonlinear convergence, the splitting constructions and the numerical experiments are external to this formalization. The order conditions are proved with the symmetry normalization specified in the paper.
+The [post-release supplement](../docs/post-release.md) gives the precise finite-dimensional hypotheses of the order proof. The stated order is local. The global accumulation of errors, the construction of shorter solutions in Section 7 and the experimental comparisons need separate arguments.

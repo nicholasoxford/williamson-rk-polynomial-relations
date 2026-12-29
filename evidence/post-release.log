@@ -1,0 +1,233 @@
+Lean 4.24.0, macOS. Selected local verifier output for the 22 additions after v1.0.0.
+Compiled in two groups with warnings as errors. See docs/post-release.md.
+
+Checking TableFlow
+'Williamson.Certificate.Necessity.triangular' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Certificate.Necessity.field_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.Necessity.path_deriv' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Certificate.Necessity.path_unique' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking TableStep
+'Williamson.Certificate.Necessity.scale_run' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Certificate.Necessity.all_steps_iff' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking TableOrder
+'Williamson.Certificate.Necessity.coefficient_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.Necessity.of_bigO' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.Necessity.test_iff_trees' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Certificate.Necessity.necessary_trees' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking OrderNecessity
+'Williamson.Certificate.Necessity.witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.Necessity.necessary_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking OrderBoxes
+'Boxes.Validated.chain_error' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.no_next_local' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.exact_test_order' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking FlowError
+'Williamson.Certificate.Sufficiency.cancel_h' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.Sufficiency.flow_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.Sufficiency.flow_error_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking SmoothTaylor
+Williamson.Certificate.Sufficiency.smooth_taylor_finite {d p : ℕ} {F : (Fin d → ℝ) → Fin d → ℝ}
+  (hF : ContDiff ℝ (↑(p + 1)) F) (y : Fin d → ℝ) :
+  ∃ M, (fun x => F (y + x) - ∑ m ∈ Finset.range (p + 1), (M m) fun x_1 => x) =O[𝓝 0] fun x => ‖x‖ ^ (p + 1)
+'Williamson.Certificate.Sufficiency.taylor_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.Sufficiency.smooth_taylor_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.Sufficiency.smooth_taylor_infty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.Sufficiency.smooth_taylor' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking TreeExpansion
+Checking Children
+'Williamson.Certificate.Sufficiency.parent_data' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Directions
+'Williamson.Certificate.Sufficiency.fixed_directions' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking SeriesTaylor
+'Williamson.Certificate.Sufficiency.substitution_exists' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking SeriesStep
+'Williamson.Certificate.Sufficiency.step_series' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking SeriesFlow
+Williamson.Certificate.Sufficiency.exact_series {n d p : ℕ} {F : Vec d → Vec d} {y : ℝ → Vec d} {D : Directions n d}
+  (hn : n ≤ 3047) (hF : ContDiff ℝ 1 F) (hy : ∀ᶠ (t : ℝ) in 𝓝 0, HasDerivAt y (F (y t)) t)
+  (hs : Substitution p D F (y 0)) : Matches p D (fun h => y h - y 0) exactR
+'Williamson.Certificate.Sufficiency.exact_series_rate' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Certificate.Sufficiency.exact_series' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking ClassicalOrder
+'Williamson.Certificate.Sufficiency.one_step_iff' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Certificate.Sufficiency.smooth_order' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.exact_classical_order' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Verified the nonlinear one-step criterion through degree eleven and exact classical order for the five tables.
+Checking Shear
+'Williamson.Shear.direct_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Shear.averaged_output' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Shear.length_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Shear.length_averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShearSeparation
+'Boxes.Validated.stages_length_three' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.blocker_negative' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.separated' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking DirectShear
+'Boxes.Validated.shear_blocker_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boxes.Validated.distinct_from_direct_shears' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking StageRank
+Williamson.Rank.Stage.sharp_stage_count {n r : ℕ} (h : (n, r) ∈ counts) (s : ℕ) : (∃ x, Full n r s x) ↔ (r + 2) / 2 ≤ s
+Williamson.Rank.Stage.generic_full {n r s : ℕ} (h : (n, r) ∈ counts) (hs : (r + 2) / 2 ≤ s) :
+  ∃ p,
+    p ≠ 0 ∧
+      (MvPolynomial.eval (embedding hs 0)) p ≠ 0 ∧
+        Dense {x | (MvPolynomial.eval x) p ≠ 0} ∧
+          ∀ (y : Fin (2 * s - 1) → ℝ), (MvPolynomial.eval y) p ≠ 0 → Full n r s y
+Williamson.Rank.Stage.eleven (s : ℕ) : (∃ x, Full 3047 1808 s x) ↔ 905 ≤ s
+'Williamson.Rank.Stage.parameterization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Rank.Stage.slice_requires' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Rank.Stage.padded_full' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Rank.Stage.sharp_stage_count' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Rank.Stage.principal_neighborhood' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Rank.Stage.open_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Rank.Stage.generic_full' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Rank.Stage.dense_full' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Rank.Stage.eleven' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking RelationIdeal
+'Williamson.Rank.relation_ideal' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Rank.order_eleven_relations' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking ExactSpecialization
+'Williamson.Rank.solution_on_zeros' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Rank.universal_on_targets' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking RationalElimination
+'Williamson.Rank.Raw.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Rank.Raw.checked' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking RawIdeal
+'Williamson.Rank.Raw.raw_ideal' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Rank.Raw.all_truncations' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]

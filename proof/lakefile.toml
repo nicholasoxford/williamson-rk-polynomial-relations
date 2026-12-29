@@ -9,4 +9,4 @@ rev = "v4.24.0"
 
 [[lean_lib]]
 name = "Paper"
-roots = ["Williamson", "Forest", "Elimination", "Replay", "Reductions", "Polynomials", "Analysis", "Boxes", "BoxCases", "Counting", "Tangent", "Endpoints", "Enumeration", "Bernstein", "AxisCertificates", "BoxEvaluator", "BoxVerified", "BoxJet", "BoxRun", "BoxBounds", "MatrixRoot", "RegularRoots", "ScalarBox", "Convolution", "LowPowers", "ScalarStep", "ScalarSigns", "BoxStability", "TreeRoots", "Paper"]
+roots = ["Williamson", "Forest", "Elimination", "Replay", "Reductions", "Polynomials", "Analysis", "Boxes", "BoxCases", "Counting", "Tangent", "Endpoints", "Enumeration", "Bernstein", "AxisCertificates", "BoxEvaluator", "BoxVerified", "BoxJet", "BoxRun", "BoxBounds", "MatrixRoot", "RegularRoots", "ScalarBox", "Convolution", "LowPowers", "ScalarStep", "ScalarSigns", "BoxStability", "TreeRoots", "TableFlow", "TableStep", "TableOrder", "OrderNecessity", "OrderBoxes", "FlowError", "SmoothTaylor", "TreeExpansion", "Children", "Directions", "SeriesTaylor", "SeriesStep", "SeriesFlow", "ClassicalOrder", "Shear", "ShearSeparation", "DirectShear", "Paper"]

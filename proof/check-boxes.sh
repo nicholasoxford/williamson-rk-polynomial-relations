@@ -14,3 +14,8 @@ for file in BoxEvaluator BoxVerified BoxJet BoxRun BoxBounds MatrixRoot RegularR
   lean -s 65536 -o "$out/$file.olean" "$PWD/$file.lean"
 done
 echo 'Verified the real roots, local dimensions, stability and exact tree orders for the five tables.'
+for file in TableFlow TableStep TableOrder OrderNecessity OrderBoxes FlowError SmoothTaylor TreeExpansion Children Directions SeriesTaylor SeriesStep SeriesFlow ClassicalOrder Shear ShearSeparation DirectShear; do
+  echo "Checking $file"
+  lean -DwarningAsError=true -s 65536 -o "$out/$file.olean" "$PWD/$file.lean"
+done
+echo 'Verified the nonlinear one-step criterion through degree eleven and exact classical order for the five tables.'

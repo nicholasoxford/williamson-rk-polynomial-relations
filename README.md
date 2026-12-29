@@ -4,6 +4,8 @@
 
 [Paper (PDF)](paper/Williamson.pdf) · [LaTeX](paper/Williamson.tex) · [Archived release](https://doi.org/10.5281/zenodo.25770052) · [Lean proofs](proof/) · [Literature review](docs/prior-art.md) · [Verification guide](docs/verification.md)
 
+The [v1.0.0 release](https://github.com/nicholasoxford/williamson-rk-polynomial-relations/releases/tag/v1.0.0) preserves the preprint and its original verification. The [subsequent Lean proofs](docs/post-release.md) on this branch also verify the nonlinear one-step criterion through order eleven, the exact ideal of relations and the sharp generic rank thresholds.
+
 How many classical elementary weights can vary independently when the coefficients and stage count of Williamson’s two-register recurrence are unrestricted? Through order eleven the 3,047 weights generate a polynomial algebra over the rationals on **1,808 retained weights**. The supplement gives all 1,239 reconstruction rules. For each truncation an explicit minor attains full row rank at the first stage count allowed by dimension.
 
 | Order through | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
@@ -47,8 +49,11 @@ Rebuild the self-contained manuscript with two passes of `pdflatex Williamson.te
 - [TreeAlgebra.lean](proof/TreeAlgebra.lean) gives the polynomial ring isomorphism directly for the inductive tree type.
 - [RegularRoots.lean](proof/RegularRoots.lean) proves existence and uniqueness with the inactive entries fixed, invertibility throughout each active box and local coordinates in the full parameter space. See [the analytic proof](docs/box-verification.md).
 - [TreeRoots.lean](proof/TreeRoots.lean) combines all tree targets through the stated order, failure at the next order and the real and imaginary stability intervals of the actual scalar recurrence. [The numerical audit](docs/numerical-audit.md) explains the independent checks.
+- [ClassicalOrder.lean](proof/ClassicalOrder.lean) proves the two-sided one-step norm bound for arbitrary finite-dimensional real autonomous systems with a sufficiently differentiable field. It also proves that each certified root fails at the next order.
+- [RawIdeal.lean](proof/RawIdeal.lean) proves that the checked triples and lifts generate all universal rational polynomial relations at each cutoff. [StageRank.lean](proof/StageRank.lean) proves optimal stage counts for generic full rank.
+- [DirectShear.lean](proof/DirectShear.lean) excludes the direct and averaged shear parametrizations throughout the five active cubes in the stated stage order.
 
-The general nonlinear B-series criterion, splitting constructions and numerical experiments remain outside Lean. The real root proofs use uniform upper bounds of 10⁻⁸⁴ for the center correction and 10⁻²⁷ for the derivative error. The sharper bounds in the paper use independent validated calculations.
+The short-method enclosures, the Yoshida composition argument and the numerical experiments use separate computations or mathematical arguments. The real root proofs use uniform upper bounds of 10⁻⁸⁴ for the center correction and 10⁻²⁷ for the derivative error. The sharper bounds in the paper use independent validated calculations.
 
 Finite proofs using `native_decide` trust Lean’s compiler and the native toolchain. The [proof guide](proof/README.md) details dependencies. OpenAI ChatGPT and Codex contributed substantially to mathematical reasoning, searches, implementation, verification and writing under Nicholas Oxford’s direction. Human review is partial. This preprint is offered for independent review.
 

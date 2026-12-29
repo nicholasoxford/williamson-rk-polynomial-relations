@@ -31,3 +31,8 @@ lean -s 65536 -o "$out/RankAlgebra.olean" "$PWD/RankAlgebra.lean"
 echo "Checking TreeAlgebra"
 lean -s 65536 -o "$out/TreeAlgebra.olean" "$PWD/TreeAlgebra.lean"
 echo "Verified modular determinants and polynomial presentations for all eleven truncations."
+for file in StageRank RelationIdeal ExactSpecialization RationalElimination RawIdeal; do
+  echo "Checking $file"
+  lean -DwarningAsError=true -s 65536 -o "$out/$file.olean" "$PWD/$file.lean"
+done
+echo 'Verified sharp full-rank thresholds, the relation ideals and exact specialization.'

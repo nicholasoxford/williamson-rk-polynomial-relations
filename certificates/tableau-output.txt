@@ -1,0 +1,5 @@
+w09.json conditions 17 max absolute residual 1.0902e-86
+w10.json conditions 17 max absolute residual 3.4243e-87
+w18.json conditions 37 max absolute residual 1.3575e-86
+w19.json conditions 37 max absolute residual 1.0431e-86
+w20.json conditions 37 max absolute residual 7.2071e-87

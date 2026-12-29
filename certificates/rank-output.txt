@@ -1,0 +1,15 @@
+degree 6 rows 2 rank 2
+degree 7 rows 7 rank 7
+degree 8 rows 27 rank 27
+degree 9 rows 90 rank 88
+degree 10 rows 291 rank 278
+order 1 total 1 Jacobian rank 1 eliminations 0
+order 2 total 2 Jacobian rank 2 eliminations 0
+order 3 total 4 Jacobian rank 4 eliminations 0
+order 4 total 8 Jacobian rank 8 eliminations 0
+order 5 total 17 Jacobian rank 17 eliminations 0
+order 6 total 37 Jacobian rank 35 eliminations 2
+order 7 total 85 Jacobian rank 76 eliminations 9
+order 8 total 200 Jacobian rank 164 eliminations 36
+order 9 total 486 Jacobian rank 362 eliminations 124
+order 10 total 1205 Jacobian rank 803 eliminations 402

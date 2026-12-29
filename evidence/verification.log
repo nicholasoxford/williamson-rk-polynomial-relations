@@ -1,0 +1,379 @@
+degree 1 trees 1 rows 0 pivots 0 cumulative dimension bound 1
+degree 2 trees 1 rows 0 pivots 0 cumulative dimension bound 2
+degree 3 trees 2 rows 0 pivots 0 cumulative dimension bound 4
+degree 4 trees 4 rows 0 pivots 0 cumulative dimension bound 8
+degree 5 trees 9 rows 0 pivots 0 cumulative dimension bound 17
+degree 6 trees 20 rows 2 pivots 2 cumulative dimension bound 35
+degree 7 trees 48 rows 7 pivots 7 cumulative dimension bound 76
+degree 8 trees 115 rows 27 pivots 27 cumulative dimension bound 164
+degree 9 trees 286 rows 90 pivots 88 cumulative dimension bound 362
+degree 10 trees 719 rows 291 pivots 278 cumulative dimension bound 803
+degree 11 trees 1842 rows 905 pivots 837 cumulative dimension bound 1808
+largest rule denominator 4
+p 1 stages 1 dimension 1 det mod 1000003 = 1
+p 2 stages 2 dimension 2 det mod 1000003 = 999834
+p 3 stages 3 dimension 4 det mod 1000003 = 738747
+p 4 stages 5 dimension 8 det mod 1000003 = 243541
+p 5 stages 9 dimension 17 det mod 1000003 = 994029
+p 6 stages 18 dimension 35 det mod 1000003 = 65026
+p 7 stages 39 dimension 76 det mod 1000003 = 453425
+p 8 stages 83 dimension 164 det mod 1000003 = 725057
+p 9 stages 182 dimension 362 det mod 1000003 = 422355
+p 10 stages 402 dimension 803 det mod 1000003 = 843338
+p 11 stages 905 dimension 1808 det mod 1000003 = 363845
+37 Lean formulas and targets match. Both tree generators agree.
+All 1239 rules reconstruct the signed seven-stage trace exactly.
+w09.json step <= [4.95681e-86 +/- 3.98e-92] contraction <= [7.10413e-33 +/- 3.72e-39]
+Certified order 5 stages 9 free parameters 0 next chain defect [0.00074598350 +/- 3.85e-12]
+stable real to -3.2 pieces 1
+stable imaginary through 1.7 pieces 1
+w18.json step <= [4.85795e-86 +/- 8.57e-93] contraction <= [9.70159e-29 +/- 1.54e-35]
+Certified order 6 stages 18 free parameters 0 next chain defect [4.1271279e-6 +/- 1.51e-15]
+stable real to -6.0 pieces 1
+stable imaginary through 4.5 pieces 1
+w19.json step <= [4.27180e-86 +/- 4.10e-92] contraction <= [2.14559e-29 +/- 1.09e-35]
+Certified order 6 stages 19 free parameters 2 next chain defect [7.1851221e-7 +/- 3.65e-15]
+stable real to -7.5 pieces 1
+stable imaginary through 9.0 pieces 4
+w10.json step <= [2.68217e-86 +/- 2.75e-92] contraction <= [1.50225e-34 +/- 9.46e-41]
+Certified order 5 stages 10 free parameters 2 next chain defect [6.6450064e-5 +/- 2.49e-13]
+stable real to -4.1 pieces 1
+stable imaginary through 1.78 pieces 1
+w20.json step <= [4.62093e-86 +/- 2.96e-93] contraction <= [3.03479e-29 +/- 1.66e-35]
+Certified order 6 stages 20 free parameters 4 next chain defect [1.5812658e-7 +/- 2.19e-15]
+stable real to -8.1 pieces 1
+stable imaginary through 4.6 pieces 1
+w09.json conditions 17 max absolute residual 1.0902e-86
+w10.json conditions 17 max absolute residual 3.4243e-87
+w18.json conditions 37 max absolute residual 1.3575e-86
+w19.json conditions 37 max absolute residual 1.0431e-86
+w20.json conditions 37 max absolute residual 7.2071e-87
+degree 6 rows 2 rank 2
+degree 7 rows 7 rank 7
+degree 8 rows 27 rank 27
+degree 9 rows 90 rank 88
+degree 10 rows 291 rank 278
+order 1 total 1 Jacobian rank 1 eliminations 0
+order 2 total 2 Jacobian rank 2 eliminations 0
+order 3 total 4 Jacobian rank 4 eliminations 0
+order 4 total 8 Jacobian rank 8 eliminations 0
+order 5 total 17 Jacobian rank 17 eliminations 0
+order 6 total 37 Jacobian rank 35 eliminations 2
+order 7 total 85 Jacobian rank 76 eliminations 9
+order 8 total 200 Jacobian rank 164 eliminations 36
+order 9 total 486 Jacobian rank 362 eliminations 124
+order 10 total 1205 Jacobian rank 803 eliminations 402
+method budget calls steps error slope
+RK4 360 360 90 1.446687e-6 nan
+RK4 720 720 180 9.062406e-8 3.9967
+RK4 1440 1440 360 5.663234e-9 4.0002
+RK4 2880 2880 720 3.538245e-10 4.0005
+YRK135 360 351 27 7.048387e-7 nan
+YRK135 720 715 55 1.793484e-8 5.1599
+YRK135 1440 1430 110 5.287989e-10 5.0839
+YRK135 2880 2873 221 1.567633e-11 5.0431
+W09 360 360 40 5.140241e-7 nan
+W09 720 720 80 1.500003e-8 5.0988
+W09 1440 1440 160 4.519958e-10 5.0525
+W09 2880 2880 320 1.386264e-11 5.027
+W10 360 360 36 6.729753e-8 nan
+W10 720 720 72 1.768982e-9 5.2496
+W10 1440 1440 144 5.044469e-11 5.1321
+W10 2880 2880 288 1.504432e-12 5.0674
+W18 360 360 20 2.721166e-7 nan
+W18 720 720 40 3.998509e-9 6.0886
+W18 1440 1440 80 6.009575e-11 6.0561
+W18 2880 2880 160 9.191419e-13 6.0308
+W19 360 342 18 1.776039e-8 nan
+W19 720 703 37 2.5185e-10 5.9065
+W19 1440 1425 75 3.732867e-12 5.9607
+W19 2880 2869 151 5.674703e-14 5.9822
+W20 360 360 18 1.673199e-8 nan
+W20 720 720 36 2.716082e-10 5.9449
+W20 1440 1440 72 4.328031e-12 5.9717
+W20 2880 2880 144 6.827771e-14 5.9862
+w09.json steps, Riccati error, rotation error, observed orders
+4 1.6128e-05 3.2342e-07
+8 6.0311e-07 9.6285e-09 4.7410 5.0699
+16 2.0535e-08 2.936e-10 4.8762 5.0354
+32 6.6901e-10 9.0627e-12 4.9399 5.0177
+64 2.1339e-11 2.8147e-13 4.9705 5.0089
+w10.json steps, Riccati error, rotation error, observed orders
+4 5.2312e-06 9.2021e-08
+8 1.858e-07 2.7926e-09 4.8153 5.0423
+16 6.1381e-09 8.5894e-11 4.9198 5.0229
+32 1.9673e-10 2.6623e-12 4.9635 5.0118
+64 6.2217e-12 8.285e-14 4.9827 5.0060
+w18.json steps, Riccati error, rotation error, observed orders
+4 2.5512e-08 9.7258e-10
+8 5.3569e-10 1.5234e-11 5.5736 5.9964
+16 9.6018e-12 2.3796e-13 5.8020 6.0005
+32 1.6018e-13 3.7161e-15 5.9055 6.0008
+64 2.584e-15 5.8043e-17 5.9540 6.0005
+w19.json steps, Riccati error, rotation error, observed orders
+4 4.6303e-09 3.134e-10
+8 6.4622e-11 4.8948e-12 6.1629 6.0006
+16 9.2638e-13 7.6509e-14 6.1243 5.9995
+32 1.3749e-14 1.1958e-15 6.0742 5.9995
+64 2.0892e-16 1.8689e-17 6.0402 5.9997
+w20.json steps, Riccati error, rotation error, observed orders
+4 3.0901e-09 1.7634e-10
+8 4.4844e-11 2.7579e-12 6.1066 5.9986
+16 6.6514e-13 4.3164e-14 6.0751 5.9976
+32 1.0096e-14 6.7521e-16 6.0418 5.9983
+64 1.554e-16 1.0557e-17 6.0217 5.9991
+1322 raw rows, 1239 solved pivots
+All five proof input files regenerated identically.
+Archive, both internal manifests, original Lean files and input tables match.
+Tree labels, counts, determinant residues and all 36 W18 entries match.
+W09 p=5 dim=0 eta~4.9568060e-86 rho~1.7167827e-33 defect~7.4598350e-04 real=3.2 imag=1.70 pieces=1/1
+W10 p=5 dim=2 eta~2.6821727e-86 rho~4.9441675e-35 defect~6.6450064e-05 real=4.1 imag=1.78 pieces=1/1
+W18 p=6 dim=0 eta~4.8579509e-86 rho~1.1812319e-29 defect~4.1271279e-06 real=6.0 imag=4.50 pieces=1/1
+W19 p=6 dim=2 eta~4.2718041e-86 rho~6.0159643e-30 defect~7.1851221e-07 real=7.5 imag=9.00 pieces=1/4
+W20 p=6 dim=4 eta~4.6209297e-86 rho~8.0485362e-30 defect~1.5812658e-07 real=8.1 imag=4.60 pieces=1/1
+All five active boxes, center residuals, chain defects and axis checks passed.
+RK4 calls [360, 720, 1440, 2880] oscillator 1.4466872e-6 9.0624059e-8 5.6632345e-9 3.5382455e-10 slope 4.00052
+YRK135 calls [351, 715, 1430, 2873] oscillator 7.0483873e-7 1.7934837e-8 5.2879894e-10 1.5676328e-11 slope 5.04306
+W09 calls [360, 720, 1440, 2880] oscillator 5.1402414e-7 1.5000032e-8 4.519958e-10 1.3862639e-11 slope 5.02704
+W09 4 Riccati 1.6127635e-5 rotation 3.2341901e-7
+W09 8 Riccati 6.0311205e-7 rotation 9.628506e-9
+W09 16 Riccati 2.053529e-8 rotation 2.9359789e-10
+W09 32 Riccati 6.6901293e-10 rotation 9.0627473e-12
+W09 64 Riccati 2.1339147e-11 rotation 2.8147315e-13
+W10 calls [360, 720, 1440, 2880] oscillator 6.7297533e-8 1.7689822e-9 5.0444689e-11 1.5044323e-12 slope 5.06741
+W10 4 Riccati 5.2311921e-6 rotation 9.2021236e-8
+W10 8 Riccati 1.8580089e-7 rotation 2.7925762e-9
+W10 16 Riccati 6.1381296e-9 rotation 8.5893954e-11
+W10 32 Riccati 1.9672715e-10 rotation 2.6622546e-12
+W10 64 Riccati 6.2217197e-12 rotation 8.2849643e-14
+W18 calls [360, 720, 1440, 2880] oscillator 2.7211665e-7 3.9985093e-9 6.0095752e-11 9.191419e-13 slope 6.03083
+W18 4 Riccati 2.5511691e-8 rotation 9.7258113e-10
+W18 8 Riccati 5.3569463e-10 rotation 1.5234219e-11
+W18 16 Riccati 9.6017595e-12 rotation 2.3796e-13
+W18 32 Riccati 1.6018346e-13 rotation 3.7161001e-15
+W18 64 Riccati 2.5840138e-15 rotation 5.8042563e-17
+W19 calls [342, 703, 1425, 2869] oscillator 1.7760393e-8 2.5184998e-10 3.7328673e-12 5.6747033e-14 slope 5.98225
+W19 4 Riccati 4.6302961e-9 rotation 3.1339548e-10
+W19 8 Riccati 6.462157e-11 rotation 4.8948268e-12
+W19 16 Riccati 9.2637716e-13 rotation 7.650902e-14
+W19 32 Riccati 1.3749088e-14 rotation 1.1958438e-15
+W19 64 Riccati 2.0892258e-16 rotation 1.8688811e-17
+W20 calls [360, 720, 1440, 2880] oscillator 1.6731988e-8 2.7160825e-10 4.3280312e-12 6.8277707e-14 slope 5.98615
+W20 4 Riccati 3.090053e-9 rotation 1.7633775e-10
+W20 8 Riccati 4.4843822e-11 rotation 2.7578758e-12
+W20 16 Riccati 6.6514061e-13 rotation 4.3163696e-14
+W20 32 Riccati 1.0096043e-14 rotation 6.7520865e-16
+W20 64 Riccati 1.5539914e-16 rotation 1.0557055e-17
+All printed oscillator, slope, Riccati and rotation values reproduced.
+Contraction verified: radius 1e-16, eta < 1e-18, rho < 1e-10.
+All 14 shear lengths have absolute value > 1/100 on the whole box.
+Rational span rank 28 unchanged by all 37 order residuals.
+Order-seven chain defect has magnitude > 1e-6 throughout the box.
+An exact order-six Williamson method with 14 stages exists.
+W09  |B1 + A2 B2| >= 10070379/10^8 > 0.004
+W10  |B1 + A2 B2| >= 3983637/10^8 > 0.004
+W18  |B1 + A2 B2| >= 486824/10^8 > 0.004
+W19  |B1 + A2 B2| >= 6186911/10^8 > 0.004
+W20  |B1 + A2 B2| >= 7832731/10^8 > 0.004
+Contraction verified on radius 1e-17 with eta < 3e-18 and rho < 4e-13.
+All 13 shear lengths have magnitude above 0.009.
+Rational row rank 129 is unchanged by appending all 37 averaged residuals.
+Averaged order-seven chain residual is below -2e-5 throughout the box.
+An exact order-six, 13-stage Williamson realization of 2N-S6 exists.
+At v2 (11) the order-five four-leaf tree misses its target by > 0.0013.
+precision in bits 1536 Strang factors 243 merged 487 retained 486
+min |B| [0.0669853014248 +/- 3.24e-14] max |B| [3.78607716518 +/- 8.64e-13]
+size   count  bound on max absolute residual
+   1       1  [2.433774e-455 +/- 2.94e-462]
+   2       1  [6.536938e-451 +/- 4.58e-458]
+   3       2  [7.055863e-447 +/- 2.82e-454]
+   4       4  [4.100374e-443 +/- 2.29e-450]
+   5       9  [1.486404e-439 +/- 3.24e-446]
+   6      20  [3.678323e-436 +/- 4.04e-443]
+   7      48  [6.606398e-433 +/- 8.7e-442]
+   8     115  [9.002067e-430 +/- 1.30e-437]
+   9     286  [9.624107e-427 +/- 1.09e-434]
+  10     719  [8.287595e-424 +/- 1.87e-431]
+  11    1842  [5.871032e-421 +/- 1.65e-428]
+  12    4766  [3.481329e-418 +/- 3.23e-425]
+degree-thirteen chain residual [0.09195579465463666251387060 +/- 1.49e-27]
+Lean (version 4.24.0, arm64-apple-darwin23.6.0, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Checking Williamson
+'Williamson.tree_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.lift_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Six.suffices35' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Six.order_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Forest
+Checking Elimination
+Checking Replay
+Checking Reductions
+'Williamson.Certificate.recovers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.order_eleven' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Polynomials
+'Williamson.Certificate.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.polynomial_recovery' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Analysis
+'Williamson.no_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.box_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.exact_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Boxes
+Checking BoxCases
+'Boxes.integer_replay' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Counting
+'Williamson.Certificate.forest_counts' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+Checking Tangent
+'Williamson.Certificate.diff_run' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Endpoints
+'Boxes.holds_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boxes.jet_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Enumeration
+'Williamson.Certificate.Enumeration.canonical' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Certificate.Enumeration.tree_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Bernstein
+'Williamson.Bernstein.conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Bernstein.Verified.negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Bernstein.axis_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking AxisCertificates
+'Williamson.Bernstein.Rational.test_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Bernstein.Upper.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Bernstein.endpoints' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Bernstein.supplied_negative' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Bernstein.supplied_axis' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Bernstein.supplied_axis_of_coefficients' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking Paper
+Williamson.tree_identity {R : Type} [Lean.Grind.CommRing R] (a b c : Williamson.Tree) (cs : List (R × R)) :
+  (Williamson.triple Williamson.graft a b c).H (Williamson.run Williamson.treeForce cs).z = 0
+Williamson.exact_identity {T : Type} {F : (T → ℝ) → T → ℝ} (p : Williamson.Pattern T) (fits : p.Fits F) (z : ℝ → T → ℝ)
+  (init : ∀ (i : T), z 0 i = 0) (ode : ∀ (i : T) (u : ℝ), HasDerivAt (fun t => z t i) (F (z u) i) u) (u : ℝ) :
+  p.H (z u) = 0
+Williamson.Six.order_six {R : Type} [Lean.Grind.CommRing R] (cs : List (R × R)) (e : ℚ → R) (ez : e 0 = 0)
+  (ea : ∀ (x y : ℚ), e (x + y) = e x + e y) (es : ∀ (x y : ℚ), e (x - y) = e x - e y)
+  (em : ∀ (x y : ℚ), e (x * y) = e x * e y) :
+  (Williamson.Six.reduced (Williamson.run Williamson.Six.F cs).z fun i => e (Williamson.Six.target i)) ↔
+    Williamson.Six.full (Williamson.run Williamson.Six.F cs).z fun i => e (Williamson.Six.target i)
+Williamson.Certificate.order_reduction {n r : ℕ} (h : (n, r) ∈ Williamson.Certificate.counts) (cs : List (ℝ × ℝ)) :
+  (Williamson.Certificate.keep n).length = r ∧
+    (Williamson.Certificate.keep n).eraseDups.length = r ∧
+      ((∀ j ∈ Williamson.Certificate.keep n,
+          (Williamson.run (Williamson.Certificate.force Williamson.Certificate.table) cs).z j =
+            Williamson.Certificate.exactR j) ↔
+        ∀ j < n,
+          (Williamson.run (Williamson.Certificate.force Williamson.Certificate.table) cs).z j =
+            Williamson.Certificate.exactR j)
+Williamson.Certificate.polynomial_recovery {n r : ℕ} (h : (n, r) ∈ Williamson.Certificate.counts) (i : ℕ) (hi : i < n) :
+  ∃ P,
+    ∀ (cs : List (ℝ × ℝ)),
+      Williamson.Certificate.Formula.eval
+          (Williamson.run (Williamson.Certificate.force Williamson.Certificate.table) cs).z P =
+        (Williamson.run (Williamson.Certificate.force Williamson.Certificate.table) cs).z i
+Williamson.no_relation {n : ℕ} {f : (Fin n → ℝ) → Fin n → ℝ} {x : Fin n → ℝ} {L : (Fin n → ℝ) ≃L[ℝ] Fin n → ℝ}
+  (der : HasStrictFDerivAt f (↑L) x) (p : MvPolynomial (Fin n) ℝ)
+  (h : ∀ (u : Fin n → ℝ), (MvPolynomial.eval (f u)) p = 0) : p = 0
+Williamson.box_root {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (G : E → E) (C : E ≃L[ℝ] E)
+  (x : E) (r : ℝ) (K : NNReal) (hr : 0 ≤ r) (hk : K < 1) (small : ‖C (G x)‖ + ↑K * r < r)
+  (diff : ∀ y ∈ Metric.closedBall x r, DifferentiableAt ℝ (fun t => t - C (G t)) y)
+  (bound : ∀ y ∈ Metric.closedBall x r, ‖fderiv ℝ (fun t => t - C (G t)) y‖₊ ≤ K) :
+  ∃! y, y ∈ Metric.closedBall x r ∧ G y = 0
+Boxes.integer_replay : Boxes.good = true
+Williamson.Certificate.forest_counts :
+  Williamson.Certificate.countTrees 11 = List.map Prod.fst Williamson.Certificate.counts
+Williamson.Certificate.diff_run (T : Williamson.Certificate.Table) (t : ℝ)
+  (l : List ((ℝ → Williamson.Certificate.Pair) × Williamson.Certificate.Pair))
+  (h : ∀ c ∈ l, HasDerivAt (fun u => (c.1 u).1) c.2.1 t ∧ HasDerivAt (fun u => (c.1 u).2) c.2.2 t) :
+  Williamson.Certificate.Tracks (fun u => Williamson.run (Williamson.Certificate.force T) (List.map (fun c => c.1 u) l))
+    (List.foldl (Williamson.Certificate.propagate T t) (Williamson.zero, Williamson.zero) l).2 t
+Boxes.holds_mul {x y : Boxes.I} {a b : ℝ} (hx : Boxes.Holds x a) (hy : Boxes.Holds y b) : Boxes.Holds (x * y) (a * b)
+Boxes.jet_mul {x dx y dy : Boxes.I} {f g : ℝ → ℝ} {t : ℝ} (hf : Boxes.Encloses x dx f t)
+  (hg : Boxes.Encloses y dy g t) : Boxes.Encloses (x * y) (x * dy + dx * y) (fun u => f u * g u) t
+Compiling RankKernel from source
+Checking RankDet
+'Williamson.Rank.gauss_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RankJet
+'Williamson.Rank.jac_ok' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RankValues through order eleven
+'Williamson.Rank.all_ranks' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+Checking RankProof
+Williamson.Rank.retained_independent {r n : ℕ} (h : (n, r) ∈ counts) :
+  AlgebraicIndependent ℚ (weights table (keep n).toArray r)
+Williamson.Rank.independent_eleven : AlgebraicIndependent ℚ (weights table (keep 3047).toArray 1808)
+[((1, 1), 1), ((2, 2), 999834), ((4, 4), 738747), ((8, 8), 243541), ((17, 17), 994029), ((37, 35), 65026),
+  ((85, 76), 453425), ((200, 164), 725057), ((486, 362), 422355), ((1205, 803), 843338), ((3047, 1808), 363845)]
+'Williamson.Rank.certified_independence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Rank.retained_derivative' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Rank.retained_independent' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Rank.independent_eleven' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking RankAlgebra
+Williamson.Rank.presentation {n r : ℕ} (h : (n, r) ∈ counts) : MvPolynomial (Fin r) ℚ ≃ₐ[ℚ] ↥(coordinateAlgebra n)
+Williamson.Rank.order_eleven_algebra : MvPolynomial (Fin 1808) ℚ ≃ₐ[ℚ] ↥(coordinateAlgebra 3047)
+'Williamson.Rank.presentation' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Rank.presentation_X' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Rank.order_eleven_algebra' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Verified modular determinants and polynomial presentations for all eleven truncations.
+n=1 r=1 residue=1
+n=2 r=2 residue=999834
+n=4 r=4 residue=738747
+n=8 r=8 residue=243541
+n=17 r=17 residue=994029
+n=37 r=35 residue=65026
+n=85 r=76 residue=453425
+n=200 r=164 residue=725057
+n=486 r=362 residue=422355
+n=1205 r=803 residue=843338
+n=3047 r=1808 residue=363845
+Finished all Lean checks.

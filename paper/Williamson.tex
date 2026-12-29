@@ -1,0 +1,545 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,microtype}
+\usepackage[letterpaper,textwidth=6.14in,textheight=8.88in,centering,headheight=14pt,headsep=19pt]{geometry}
+\usepackage{xcolor}
+\definecolor{link}{HTML}{173F66}
+\usepackage[colorlinks=true,citecolor=link,linkcolor=link,urlcolor=link]{hyperref}
+\hypersetup{pdftitle={Polynomial relations among Williamson Runge-Kutta weights through order eleven},pdfauthor={Nicholas Oxford}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathcal T}
+\newcommand{\I}{\mathcal I}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\e}[2]{#1\!\times\!10^{#2}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\textfloatsep}{16pt plus 3pt minus 3pt}
+\setlength{\intextsep}{14pt plus 2pt minus 2pt}
+\raggedbottom
+\title[Polynomial relations among Williamson weights]{Polynomial relations among Williamson\\ Runge--Kutta weights through order eleven}
+\author[N. Oxford]{Nicholas Oxford}
+\address{Nicholas Oxford, independent researcher, Georgia, USA}
+\urladdr{https://orcid.org/0009-0002-1234-468X}
+\date{December 29, 2026. Preprint, version 1.0.0. Licensed under CC BY 4.0}
+\subjclass[2020]{Primary 65L06; Secondary 65G20, 68V15}
+\keywords{Runge--Kutta method, low storage, rooted tree, elementary weight, computer-assisted proof, interval arithmetic}
+\begin{document}
+\begin{abstract}
+How many classical elementary weights can vary independently in Williamson's two-register Runge--Kutta recurrence? We determine their polynomial algebra over the rationals through order eleven, allowing arbitrary real coefficients and any finite stage count. An alternating identity and its lifts give triangular relations. Of 3,047 tree coordinates through order eleven, 1,808 freely generate the algebra. At each truncation an explicit Jacobian minor attains full row rank at the first stage count allowed by dimension. At order six, 35 of the 37 targets suffice. We enclose regular real methods of order five with 9 and 10 stages and of order six with 18, 19 and 20 stages. To distinguish rank from existence, we also verify 13- and 14-stage sixth-order examples from earlier splitting constructions. Lean checks the polynomial presentations, exact tree orders, local dimensions and axis stability bounds with native evaluation of finite certificates. Separate validated computations give tighter numerical bounds.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A method that advances an $N$-component state in two registers is attractive when storing extra stages is expensive. Williamson's scheme \cite{will} achieves this by reusing an increment. The same two scalars update every elementary weight at a given stage. This coupling raises a question even when arbitrarily many stages are available. How many classical elementary weights can vary independently?
+
+For order six the question has a concrete consequence. An $s$-stage Williamson method has $2s-1$ free coefficients. A count of the 37 classical rooted trees through order six suggests a square system at 19 stages. We show that two equations are redundant on this family and exhibit an isolated regular solution of the reduced equations at 18 stages. At order eleven the analogous reduction removes 1,239 coordinates. The rank witnesses concern generic outputs. Finding full row rank \emph{at the target} is a stronger problem, even when a method of that order is known.
+
+\subsection{Prior work and scope}
+We fix Williamson's update throughout. Several recurrences achieve similar storage costs. The nine-stage fifth-order $2\mathrm R{+}$ methods of Kennedy, Carpenter and Lewis \cite{kennedy} and the $2\mathrm S$ and $2\mathrm S^*$ families discussed by Ketcheson \cite[\S6]{ket} illustrate other recurrences. Yan's 13-stage method \cite[Table II]{yan} has order five for general problems and order eight for autonomous linear systems. Bazavov \cite{bit,factor} describes constraints on the classical tableau and surveys higher-order examples \cite[\S5.4]{factor}.
+
+There is an important source of examples in the splitting literature. The duplicated system of Blanes and Escorihuela-Tom\`as \cite{dsplit}, combined with symmetric compositions \cite{yoshida,compose}, yields Williamson methods of arbitrarily high order. Section~\ref{sec:short} gives the conversion and exact checks at order six. Our minimality results concern full row rank of the retained map. Shorter methods can meet every order condition.
+
+A related question is whether classical order transfers to a commutator-free Lie group integrator. Bazavov \cite{group} posed this problem. Work on transfer includes arguments at orders three \cite{lystad} and six \cite{pitch}, a general treatment in the LeanBSeries repository \cite[Theorem 1.9]{chapter} and a path-space proof by Poznanski \cite{poz}. Bazavov's all-order preprint \cite{transfer} reduces ordered elementary weights to polynomials in classical weights. We use the transfer theorem only to interpret a rotation experiment.
+
+Our subject is algebraic dependence \emph{within} the classical weights. The alternating identity has antecedents in the area-Jacobi identity \cite{salvi} and the Williamson area formula \cite{chapter}. It also follows from last-letter exchange \cite{poz} and shuffle. Section~\ref{sec:shuffle} makes both connections explicit. We claim no priority for these identities. The main results are the finite polynomial presentations with matching rank certificates and the enclosures of regular solutions.
+
+\section{The classical weight map}
+Consider $y'=f(y)$ on a real vector space of dimension $N$. A step of length $h$ starts with $y_0$ equal to the input state, $v_0=0$ and for $1\le i\le s$ computes
+\begin{equation}
+ v_i=A_i v_{i-1}+h f(y_{i-1}),\qquad y_i=y_{i-1}+B_i v_i,\qquad A_1=0 .
+ \label{eq:step}
+\end{equation}
+The output is $y_s$. The designation $2N$ assumes the function evaluation can be accumulated into the second register. We allow zero and negative coefficients. Time may be adjoined as a state variable for nonautonomous equations.
+
+\subsection{Tree coordinates}
+Write $t=[t_1,\ldots,t_k]$ for an unordered rooted tree. Its size, tree factorial and forcing monomial are
+\[
+ |t|=1+\sum_j |t_j|,\qquad
+ \gamma_t=|t|\prod_j\gamma_{t_j},\qquad F_t(z)=\prod_j z_{t_j}.
+\]
+An empty product is one. For the single vertex $\bullet=[]$, $\gamma_\bullet=F_\bullet=1$. Let $\T_p$ contain all trees of size at most $p$. Use $z_t,w_t$ for the state and velocity weights, initially zero. A stage with coefficients $A,B$ acts by
+\begin{equation}
+ w'_t=Aw_t+F_t(z),\qquad z'_t=z_t+Bw'_t .
+ \label{eq:tree}
+\end{equation}
+To see the normalization, the coefficient of $h f(y_{j-1})$ in $y_i-y_0$ is
+\[
+ M_{ij}=\sum_{k=j}^i B_k\prod_{\ell=j+1}^k A_\ell \quad(j\le i),
+ \qquad M_{ij}=0\quad(j>i).
+\]
+Unwinding \eqref{eq:step} gives the classical stage sum $\sum_{j\le i} M_{ij} F_t(z^{j-1})$, precisely the result of unwinding \eqref{eq:tree}. We use classical order in the universal sense, for all sufficiently smooth vector fields in arbitrary finite dimension. In the usual elementary-weight convention, with symmetry factors external to the weights, classical order at least $p$ is equivalent to $z_t=1/\gamma_t$ at output for $t\in\T_p$ \cite{butcher}. The exact trajectory
+\begin{equation}
+ z_t(u)=u^{|t|}/\gamma_t,\qquad \frac{\dd}{\dd u}z_t(u)=F_t(z(u))
+ \label{eq:flow}
+\end{equation}
+runs from the origin to these targets on $0\le u\le1$.
+
+\subsection{Meaning of independence}
+Let $\Phi_{p,s}\colon\R^{2s-1}\to\R^{|\T_p|}$ be the polynomial output map of \eqref{eq:tree}. A universal relation is a polynomial over $\Q$ vanishing on its image for every finite $s$. Equivalently, the coordinate algebra is $\Q[z_t:t\in\T_p]/J_p$, where $J_p=\bigcap_{s\ge1}\ker(\Phi_{p,s}^*)$ and $\Phi_{p,s}^*$ substitutes the output polynomials. We take the coefficients as free before imposing any order equations, including consistency. Equalities specific to one stage count or to consistent methods may impose further restrictions. Write $r_p$ for the largest number of coordinates having no nonzero universal polynomial relation.
+
+\section{An alternating identity and its lifts}
+Assign $z_t$ weight $|t|$. A forest is a multiset of trees, identified with its monomial. Define the linear operation $\I$ on formal polynomials by
+\[
+ \I(z_{t_1}\cdots z_{t_k})=z_{[t_1,\ldots,t_k]},\qquad \I(1)=z_\bullet .
+\]
+It raises weight by one. It acts before evaluation, so two numerically equal expressions need not have equal images under $\I$.
+
+\begin{theorem}\label{th:triple}
+For trees $a,b,c$, set $q=(z_a,z_b,z_c)$, $f_*=(F_a,F_b,F_c)$ and
+\[
+ Q=\I(f_*\times q),\qquad D=\I(f_*\cdot Q),\qquad H=q\cdot Q-D ,
+\]
+where $\I$ acts componentwise. Then $H=0$ at every stage endpoint of \eqref{eq:tree} and along \eqref{eq:flow}. The identity is homogeneous of weight $|a|+|b|+|c|$.
+\end{theorem}
+\begin{proof}
+The entries of $q,Q,D$ are linear in tree coordinates. Denote the corresponding linear combinations of velocities by $v,V,W$. We maintain
+\begin{equation}
+ V=v\times q,\qquad W=v\cdot Q,\qquad q\cdot Q=D .
+ \label{eq:inv}
+\end{equation}
+They hold initially. In the first part of a stage, $q,Q,D$ are fixed and
+\[
+ v'=Av+f_*,\qquad V'=AV+f_*\times q,\qquad W'=AW+f_*\cdot Q.
+\]
+Consequently $V'=v'\times q$ and $W'=v'\cdot Q$. In the second part the three positions advance by $B(v',V',W')$. Because $v'\times v'=0$ and $v'\cdot V'=0$, the first two equalities survive this advance. The change in $H$ is
+\[
+ B(v'\cdot Q+q\cdot V'-W')+B^2 v'\cdot V'=0.
+\]
+For the exact path, $\frac{\dd}{\dd u}\I(P)(z(u))=P(z(u))$ for each formal forest polynomial $P$, by \eqref{eq:flow}. Thus $H'=q\cdot(f_*\times q)=0$ and $H(0)=0$. Counting vertices proves homogeneity.
+\end{proof}
+\begin{lemma}\label{lem:lift}
+If $H$ vanishes at every endpoint and on the exact path, then $\I(mH)$ does also for any forest monomial $m$, including $1$.
+\end{lemma}
+\begin{proof}
+The velocity combination belonging to $\I(mH)$ starts at zero. At each stage its forcing is $m(z)H(z)=0$ at the preceding endpoint. Hence the velocity and position combinations remain zero. On the exact path the derivative vanishes for the same reason, and the initial value is zero.
+\end{proof}
+The expression in Theorem~\ref{th:triple} changes sign under an odd permutation. A repeated tree gives zero identically. Three distinct trees first occur at total weight six.
+
+\subsection{Connection with ordered weights}\label{sec:shuffle}
+First consider the continuous piecewise linear paths obtained by joining the stage endpoints. For paths starting at zero write $[x,y]=\int(x\,\dd y-y\,\dd x)$. With this sign, opposite to the left half-shuffle convention of Salvi et al.\ \cite[Lemma 3.13]{salvi}, area-Jacobi reads
+\[
+ \sum_{\rm cyc}[[x,y],z]=\sum_{\rm cyc}z[x,y].
+\]
+For the three coordinate paths $x,y,z$ of $q$, the area formula \cite[Lemma 1.3 and (3)]{chapter} gives $[y,z]=\I(z_bF_c-z_cF_b)=-Q_1$ and its cyclic variants. These are path identities since the area of a pair of affine paths varies affinely on each segment. Apply the formula again to the outer brackets by linearity. The terms in which the differential falls on the inner bracket cancel by $\sum_{\rm cyc}x\,\dd[y,z]=0$. The two sides become $-D$ and $-q\cdot Q$. Equivalently this cancellation follows directly by expanding the three graft differences.
+
+We spell out a second derivation using exchange. In the chronological convention of \cite[Lemma 3, equation (7)]{poz}, let $t(v)$ be the output for a word $v$ of stage columns and $T(v)$ its column of values before each stage. For the classical tableau $(\mathsf A,b)$, $t(x)=b^\top x$ and $T(x)=\mathsf A x$. Write $\odot$ for componentwise multiplication. The last-letter formula is
+\begin{equation}\label{eq:swap}
+ t(vxy)-t(vyx)=b^\top\bigl(y\odot T(vx)-x\odot T(vy)\bigr).
+\end{equation}
+The same formula applies after truncation to a prefix. Compare the adjacent exchange in \cite[Lemma 1, equation (43)]{transfer}. Put $S(y,z)=t(yz)-t(zy)$, with $S_{\rm pre}$ defined using $T$. Summing over the three cyclic rotations of $(x,y,z)$, the shuffle product \cite[equation (42)]{transfer} gives
+\begin{align}
+ \sum_{\rm cyc} t(x)S(y,z)
+ &=\sum_{\rm cyc}\bigl(t(xyz)-t(xzy)\bigr) \label{eq:alt}\\
+ &=b^\top\sum_{\rm cyc} x\odot S_{\rm pre}(y,z).\notag
+\end{align}
+Indeed, inserting $x$ in $yz$ gives $xyz,yxz,yzx$. In the alternating cyclic sum their signs contribute $1-1+1=1$. The second line follows from \eqref{eq:swap} with a one-letter prefix and cyclic relabeling.
+
+Take $x,y,z$ to be the columns of $F_a,F_b,F_c$ evaluated at the successive incoming states. With empty prefix, \eqref{eq:swap} gives
+$S(y,z)=b^\top(z\odot\mathsf A y-y\odot\mathsf A z)=-Q_1$
+in the notation of Theorem~\ref{th:triple}, and similarly for the other components and their prefixes. Thus \eqref{eq:alt} reads $-q\cdot Q=-D$. This recovers the same identity. The register proof above avoids the ordered-word apparatus and exhibits the quantities preserved during each half of a stage.
+\section{Two redundant equations at order six}\label{sec:six}
+Number trees from zero by increasing size and then lexicographically by the nondecreasing list of their child indices. In this section $z_i$ denotes a tree coordinate, independent of the stage index. For example, tree 2 is the fork $[\bullet,\bullet]$ and tree 3 is the chain $[[\bullet]]$.
+
+\begin{table}[htbp]\centering\small
+\caption{Coordinates used below. A one-entry list denotes a single child. The complete enumeration is supplied in \code{rules.json}.}\label{tab:1}
+\begin{tabular}{rll@{\qquad}rll@{\qquad}rll}
+\toprule
+$i$ & Children & $\gamma_i$ & $i$ & Children & $\gamma_i$ & $i$ & Children & $\gamma_i$\\
+\midrule
+0 &$()$&1&  9 &$(0,0,1)$&10& 23 &$(0,5)$&48\\
+1 &$(0)$&2&10 &$(0,2)$&15& 24 &$(0,6)$&72\\
+2 &$(0,0)$&3&11 &$(0,3)$&30& 25 &$(0,7)$&144\\
+3 &$(1)$&6&12 &$(1,1)$&20& 26 &$(1,2)$&36\\
+4 &$(0,0,0)$&4&19 &$(0,0,2)$&18& 27 &$(1,3)$&72\\
+5 &$(0,1)$&8&20 &$(0,0,3)$&36& 29 &$(9)$&60\\
+6 &$(2)$&12&22 &$(0,4)$&24& 30 &$(10)$&90\\
+7 &$(3)$&24&31 &$(11)$&180&32 &$(12)$&120\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+Figure~\ref{fig:two} shows the two omitted trees. Only the triples $(0,1,2)$ and $(0,1,3)$ contribute at this weight up to orientation. For the first triple, $Q=(z_{10}-z_9,z_4-z_6,z_3-z_2)$. Grafting each term in $f_*\cdot Q$ gives $D=z_{30}-z_{29}+z_{22}-z_{24}+z_{20}-z_{19}$. Solving the two identities gives
+\begin{align}
+ z_{30}={}&z_0(z_{10}-z_9)+z_1(z_4-z_6)+z_2(z_3-z_2)\notag\\
+           &+z_{29}-z_{22}+z_{24}-z_{20}+z_{19},\label{eq:30}\\[3pt]
+ z_{32}={}&z_0(z_{12}-z_{11})+z_1(z_7-z_5)+z_3(z_2-z_3)\notag\\
+           &+z_{31}+z_{23}-z_{25}-z_{26}+z_{27}.\label{eq:32}
+\end{align}
+\begin{corollary}\label{cor:six}
+At any stage count, the 35 classical conditions indexed by $\{0,\ldots,36\}\setminus\{30,32\}$ imply the complete sixth-order system.
+\end{corollary}
+\begin{proof}
+Every coordinate on the right of \eqref{eq:30}--\eqref{eq:32} is retained. Substituting the exact targets gives $1/90$ and $1/120$ because the same identities hold on the exact path. The converse follows by restriction.
+\end{proof}
+\begin{figure}[htbp]\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(332,73)
+\put(0,31){\makebox(51,12)[l]{$30=[10]$}}
+\put(91,55){\line(0,-1){14}}
+\put(91,41){\line(-1,-1){14}}
+\put(91,41){\line(1,-1){14}}
+\put(105,27){\line(-1,-1){14}}
+\put(105,27){\line(1,-1){14}}
+\put(163,6){\color{black}\line(0,1){56}}
+\put(185,31){\makebox(51,12)[l]{$32=[12]$}}
+\put(278,55){\line(0,-1){14}}
+\put(278,41){\line(-1,-1){14}}
+\put(278,41){\line(1,-1){14}}
+\put(264,27){\line(0,-1){14}}
+\put(292,27){\line(0,-1){14}}
+\color{black}
+\put(91,55){\circle*{6}}\put(91,41){\circle*{5}}\put(77,27){\circle*{5}}
+\put(105,27){\circle*{5}}\put(91,13){\circle*{5}}\put(119,13){\circle*{5}}
+\put(278,55){\circle*{6}}\put(278,41){\circle*{5}}\put(264,27){\circle*{5}}
+\put(292,27){\circle*{5}}\put(264,13){\circle*{5}}\put(292,13){\circle*{5}}
+\end{picture}
+\caption{The two trees omitted from the sixth-order system, with roots at the top.}\label{fig:two}\end{figure}
+The absence of division by stage coefficients is useful for solving the equations. Both formulas apply at a vanishing mixing coefficient and at a vanishing step increment. In particular the reduced residual map is polynomial on the full parameter space, including singular candidate methods.
+
+\section{The polynomial coordinate algebra}
+\begin{theorem}\label{th:main}
+For $1\le p\le11$, the classical weight algebra modulo universal relations is a polynomial algebra on the $r_p$ retained tree coordinates in Table~\ref{tab:2}. Every discarded coordinate is a rational-coefficient polynomial in these generators, and the exact targets satisfy these formulas. The least $s$ at which the retained map has generic Jacobian rank $r_p$ is $s_p=\lceil(r_p+1)/2\rceil$.
+\end{theorem}
+\begin{table}[htbp]\centering\small
+\caption{Rows and pivots refer to the indicated degree alone. Total, removed and $r_p$ are cumulative. The last column concerns generic rank.}\label{tab:2}
+\renewcommand{\arraystretch}{1.09}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$p$ & New trees & Total & Rows & Pivots & Removed & $r_p$ & $s_p$\\
+\midrule
+1&1&1&0&0&0&1&1\\
+2&1&2&0&0&0&2&2\\
+3&2&4&0&0&0&4&3\\
+4&4&8&0&0&0&8&5\\
+5&9&17&0&0&0&17&9\\
+6&20&37&2&2&2&35&18\\
+7&48&85&7&7&9&76&39\\
+8&115&200&27&27&36&164&83\\
+9&286&486&90&88&124&362&182\\
+10&719&1,205&291&278&402&803&402\\
+11&1,842&3,047&905&837&1,239&1,808&905\\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Constructing polynomial rules}\noindent We first prove the upper bound in Theorem~\ref{th:main}.
+For an index $i$, let $g(i,j)$ adjoin $j$ to the children of $i$ and sort the list. At each weight $d$ from 6 to 11, first enumerate all triples $a<b<c$ of total size $d$ in lexicographic order. The row for one triple is
+\[
+ \sum_{(i,j,k)\in\operatorname{Perm}(a,b,c)}
+  \operatorname{sgn}(i,j,k)\bigl(z_i z_{g(j,k)}-z_{g(i,g(j,k))}\bigr)=0 .
+\]
+Then, in increasing order of $h=6,\ldots,d-1$, take each tree of size $d-h$ in index order. Its children form a monomial $m$ of weight $d-h-1$. Append $\I(mH)$ for every previously generated raw row $H$ of weight $h$, in creation order. This enumerates all such forests, including the empty one.
+
+In each row the terms containing size-$d$ variables are linear with constant coefficients. Eliminate previous pivots of this size in selection order, using rational arithmetic. Prefer index 30, then 32, when available. Otherwise minimize absolute nonzero linear coefficient, breaking ties by index. Normalize the pivot to one. Ignore rows with no linear term left. Reverse substitution within each degree and forward substitution across degrees give the promised polynomials. Theorem~\ref{th:triple} and Lemma~\ref{lem:lift} justify each row on the exact path as well.
+
+For example, degree seven has five new triples of sizes $(1,2,4)$ or $(1,3,3)$. The two rows at degree six each contribute a lift with $m=1$. This gives the seven rows of Table~\ref{tab:2}. At degree nine the first two linear dependencies appear among the top-degree parts, so counting generated rows alone would overstate the reduction.
+
+\subsection{Certifying independence}
+The following integer inputs specify the entire computation of the lower bound. Set $x_0=1$ and generate, with least nonnegative residues,
+\[
+ x_k=16807x_{k-1}\bmod 2147483647,\qquad u_k=1+(x_k\bmod 29).
+\]
+Use $A_i=u_{2i-1}$ and $B_i=u_{2i}$ for $1\le i\le s_p$, replacing $A_1$ by zero. Take the retained rows in increasing tree order and the first $r_p$ columns in the order $B_1,A_2,B_2,A_3,B_3,\ldots$. Compute the determinant of this square Jacobian over $\mathbb F_{1\,000\,003}$. Trial division through 1000 confirms primality.
+
+\begin{table}[htbp]\centering\small
+\caption{Determinant residues for the retained coordinates of Table 2. The input points need not meet any target.}\label{tab:3}
+\begin{tabular}{rrr@{\qquad\qquad}rrr}
+\toprule
+$p$ & Minor size & Residue & $p$ & Minor size & Residue\\
+\midrule
+1&1&1&7&76&453425\\
+2&2&999834&8&164&725057\\
+3&4&738747&9&362&422355\\
+4&8&243541&10&803&843338\\
+5&17&994029&11&1,808&363845\\
+6&35&65026&&&\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+Each coordinate carries its value and derivatives in the coefficient directions. Dots denote directional derivatives. Stage updates obey
+\begin{align*}
+ \dot F_t &= \sum_{j=1}^k\dot z_{t_j}\prod_{\ell\ne j}z_{t_\ell},\\
+ \dot w'_t &= \dot A w_t+A\dot w_t+\dot F_t,\qquad
+ \dot z'_t =\dot z_t+\dot B w'_t+B\dot w'_t .
+\end{align*}
+The code multiplies factors one at a time by the product rule, so zero values cause no division. Processing trees in decreasing order preserves their old child values. Each unreduced sum in the derivative loop is below $2(1000003)^2$ and fits in an unsigned 64-bit word. FLINT computes the modular determinants \cite{flint}.
+
+Every displayed residue is nonzero. Since the tree map has integer coefficients, the corresponding real minor is nonzero. Holding any unused parameter fixed, the inverse function theorem puts an open set in the retained image. No nonzero polynomial vanishes there. Conversely, substituting the triangular rules into any universal relation leaves a polynomial in those retained variables, hence the zero polynomial. Each substitution changes the relation by a multiple of a solved rule. Thus the rules generate the full ideal of universal relations at this truncation.
+
+The parameter count forces $2s-1\ge r_p$ for full row rank. The displayed witnesses attain that bound in stage count. Padding with stages having $B=0$ preserves the earlier output derivatives. For each $s\ge s_p$ the minor is therefore nonzero on a nonempty Zariski open set. This proves Theorem~\ref{th:main}. \hfill$\square$
+
+
+\section{Validated methods of orders five and six}
+\begin{theorem}\label{th:roots}
+For each row of Table~\ref{tab:4}, the coefficient box specified in the supplement contains a real Williamson method of exactly the indicated order. With the inactive variables fixed at the stored centers, the root is unique in that box. In the full coefficient space the local dimension of the solution set is $2s-1-r_p$.
+\end{theorem}
+\begin{table}[htbp]\centering\small
+\caption{Bounds rounded upward. The last column gives approximate values of the first failed linear-chain condition. Every enclosure excludes zero.}\label{tab:4}
+\begin{tabular}{lrrrrrr}
+\toprule
+Method&$s$&$p$&Dimension&$\eta$ bound&$\rho$ bound&Chain defect\\
+\midrule
+W09&9&5&0&$\e{5.0}{-86}$&$\e{7.2}{-33}$&$\e{7.460}{-4}$\\
+W10&10&5&2&$\e{2.7}{-86}$&$\e{1.6}{-34}$&$\e{6.645}{-5}$\\
+W18&18&6&0&$\e{4.9}{-86}$&$\e{9.8}{-29}$&$\e{4.127}{-6}$\\
+W19&19&6&2&$\e{4.3}{-86}$&$\e{2.2}{-29}$&$\e{7.185}{-7}$\\
+W20&20&6&4&$\e{4.7}{-86}$&$\e{3.1}{-29}$&$\e{1.581}{-7}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Construction}
+Candidates were obtained by multistart scaled least squares, stage removal and Newton correction. The search used $w_i=r_iw_{i-1}+(1-r_i)h f(y_{i-1})$ and $y_i=y_{i-1}+d_iw_i$, with $r_1=0$. For $r_i\ne1$, setting $v_i=w_i/(1-r_i)$ gives $B_i=d_i(1-r_i)$ and $A_i=r_i(1-r_{i-1})/(1-r_i)$ for $i>1$. Only the resulting $A,B$ tables enter the proof.
+
+\begin{proof}
+Order variables as $(B_1,\ldots,B_s,A_2,\ldots,A_s)$. Select the $m=r_p$ active entries by the zero-based index list in each JSON file. Treat every other entry as its exact decimal value. Let $G$ be the retained residual vector $z_t-1/\gamma_t$. For active center $x$, set $\epsilon=10^{-42}$, $X=\{y:\|y-x\|_\infty\le\epsilon\}$ and $C=G'(x)^{-1}$. Following the fixed-point approach to validated numerics \cite{rump}, we test a preconditioned map. Ball arithmetic at 110 decimal digits \cite{arb} encloses the inverse and bounds
+\[
+ \eta=\|CG(x)\|_\infty,\qquad
+ \rho=\sup_{y\in X}\|I-CG'(y)\|_\infty .
+\]
+Here the matrix norm is the maximum absolute row sum. The bounds in Table~\ref{tab:4} imply $\rho<1$ and $\eta+\rho\epsilon<\epsilon$. Thus $y\mapsto y-CG(y)$ contracts $X$ into itself. Its unique fixed point solves $G=0$. Invertibility of $CG'(y)$ throughout $X$ gives the dimension claim by the implicit function theorem. Corollary~\ref{cor:six} restores the two omitted conditions at order six.
+
+For the scalar test equation let $P(\xi)$ be the step polynomial. The enclosure of $[\xi^{p+1}]P-1/(p+1)!$ excludes zero in each box. This proves exact order.
+\end{proof}
+Thus W09 and W18 attain the least stage counts for full row rank at the respective targets. Decimal centers specify reproducible boxes. Rounding a center for use in floating-point arithmetic can alter its exact order conditions.
+
+\section{Shorter methods from splitting}\label{sec:short}
+\subsection{From two shears to two registers}
+Following Blanes and Escorihuela-Tom\`as \cite[\S3.1, (6)--(8)]{dsplit}, solve
+\[
+ u'=f(v),\qquad v'=f(u),\qquad u(0)=v(0)=y_0.
+\]
+Both exact components equal $y$. Alternate updates of $v$ and $u$ by shears of lengths $h d_i$ and write $y_i$ for the latest component, $y_{-1}=y_0$. Then
+\[
+ y_i=y_{i-2}+h d_i f(y_{i-1}).
+\]
+For nonzero lengths this is precisely \eqref{eq:step} with
+\begin{equation}\label{eq:shear}
+ B_i=d_i\ (1\le i\le s),\qquad A_1=0,\qquad A_i=-d_{i-1}/d_i\ (2\le i\le s).
+\end{equation}
+Indeed the previous scaled increment is $y_{i-1}-y_{i-2}$. Halving just the last $B_i$ gives the average of the last two components. For at least three stages, either choice implies $B_1+A_2B_2=0$. In every box of Table~\ref{tab:4}, $|B_1+A_2B_2|>0.004$. The rational check in \code{compare.py} subtracts $(1+|A_2|+|B_2|+\epsilon)\epsilon$ from the absolute center value. This comparison concerns the given stage order. Other equivalences between methods are possible.
+
+\subsection{Two sixth-order constructions}
+\begin{corollary}\label{cor:short}
+Real Williamson methods of exact classical order six exist with thirteen and fourteen stages. The respective parameter counts are 25 and 27, both below the 35 required for full row rank.
+\end{corollary}
+\begin{proof}
+We detail two rational certificates for examples from earlier work. In either case form the tree weights $z_t^i=z_t^{i-2}+d_i F_t(z^{i-1})$ with zero initial weights at $-1,0$. For each small system $F$ below, let $C=F'(x_0)^{-1}$. For the bounds of Theorem~\ref{th:roots} translate each polynomial entry of $I-CF'$ to the center $x_0$ and sum absolute monomial coefficients times the box radius to their respective total degrees. Take the maximum row sum. The same absolute bound on nonconstant terms controls variation of any scalar polynomial. Both certificates use these exact rational tests.
+
+\emph{Thirteen stages.} Use the averaged 2N-S6 method in the first version of Blanes and Escorihuela-Tom\`as \cite[\S3.2, p.~4]{dsplitv1}. Take the palindromic list
+\[
+ d=(a_1,b_1,a_2,b_2,a_3,b_3,a_4,b_3,a_3,b_2,a_2,b_1,a_1)
+\]
+where $a_4=1-2(a_1+a_2+a_3)$ and $b_3=1/2-b_1-b_2$. Use the five printed decimal values as a rational center for $(a_1,a_2,a_3,b_1,b_2)$. Take for $F$ the residuals of trees 2 and 3 at $z^{13}$ together with those of trees 8, 9 and 11 at $(z^{12}+z^{13})/2$. In the cube of radius $10^{-17}$, the check gives $\eta<3\cdot10^{-18}$ and $\rho<4\cdot10^{-13}$. Hence there is a zero by contraction.
+
+\emph{Fourteen stages.} Compose seven symmetric Strang steps with multipliers
+\[
+ \alpha=(a,b,c,1-2(a+b+c),c,b,a).
+\]
+Each step alternates a half update of $v$, a full update of $u$ and a half update of $v$. Merge neighboring half updates. The fifteenth shear changes only $v$, so $u$ is complete at stage fourteen. With $\alpha_0=0$ the retained lengths are
+\[
+ d_{2j-1}=(\alpha_{j-1}+\alpha_j)/2,\qquad d_{2j}=\alpha_j,\qquad 1\le j\le7.
+\]
+Use Yoshida's solution A \cite[Table 1]{yoshida} in the ordering of Blanes, Casas and Thalhammer \cite[(14) and p.~405]{compose}. With $S_j=\sum_{i=1}^j\alpha_i$ and $S_0=0$ take
+\[
+ F=\left(\sum_j\alpha_j^3,\ \sum_j\alpha_j^5,\ \sum_j\alpha_j^3 S_{j-1}S_j\right).
+\]
+For $(a,b,c)$ use the rational center
+\begin{align*}
+ a_0&=\phantom{-}0.78451361047755726382,\\
+ b_0&=\phantom{-}0.23557321335935813369,\\
+ c_0&=-1.17767998417887100695 .
+\end{align*}
+At radius $10^{-16}$ the bounds are $\eta<10^{-18}$ and $\rho<10^{-10}$, again giving a zero.
+
+\emph{Checking all trees.} In both cubes all lengths are bounded away from zero. Each of the 37 output residuals has degree at most six. Use the monomial basis of total degree at most six, of size 462 or 84 in five or three variables, respectively. Form a matrix with rows given by all monomial multiples of each component of $F$ of total degree at most six. The rational ranks are 129 and 28, respectively. Appending all 37 residuals of the appropriate output leaves each rank unchanged. Thus the residuals vanish at the corresponding enclosed zero. The next chain defect excludes zero throughout each cube. These computations are in \code{averaged13.py} and \code{shorter.py}.
+\end{proof}
+Version two \cite[end of \S3.2]{dsplit} mentions the averaged sixth-order scheme. Its displayed D13 4(6) in (11) is a different example with sixth order only for linear problems. The certificates above verify consequences of the cited constructions, without a claim of priority for short methods.
+
+\subsection{Unrestricted order}
+The conversion also works for Yoshida's recursive composition \cite[(4.12)--(4.14)]{yoshida}. Given a symmetric step of even order $p$, compose three copies at scales
+\[
+ a_*,\,b_*,\,a_*,\qquad a_*=(2-2^{1/(p+1)})^{-1},\qquad b_*=-2^{1/(p+1)}a_* .
+\]
+The scales sum to one and their $(p+1)$st powers sum to zero. In the formal logarithm of the composed flow the term of degree $p+1$ therefore cancels, since commutators with that error first enter in higher degree. Symmetry makes the logarithm odd, giving order at least $p+2$. This argument uses only composition of flows and applies to the duplicated system. Starting from Strang, all merged shear lengths stay nonzero by induction. Internal lengths are rescaled by nonzero factors, and the two new interfaces each multiply the common end length by $a_*+b_*\ne0$.
+
+Five recursions give $3^5=243$ Strang factors. Omitting the last shear as above gives a 486-stage method of order at least twelve. Stages with $B_i=0$ pad it to 905 stages, so the order-eleven target is accessible even at $s_{11}$. An independent ball-arithmetic check in \code{yoshida486.py} encloses zero in all 7,813 residuals through order twelve and excludes zero in the next chain residual. The order lower bound follows from symmetry and composition. This construction gives no full-row-rank certificate at the target.
+
+\section{Stability and numerical comparisons}
+For $y'=\lambda y$ set $\xi=h\lambda$. Compute $P$ from $V=0$, $P=1$ by $V\gets A_i V+\xi P$, $P\gets P+B_i V$. The absolute stability region is $\{\xi:|P(\xi)|\le1\}$. The following intervals are inner bounds for the exact roots of Theorem~\ref{th:roots}.
+\begin{table}[htbp]\centering\small
+\caption{Each piece has strictly negative Bernstein coefficients after the origin factor is removed. The endpoints need not be maximal.}\label{tab:5}
+\begin{tabular}{lrrrr}
+\toprule
+Method & Real interval & Imaginary interval & Real pieces & Imaginary pieces\\
+\midrule
+W09& $[-3.2,0]$ & $[-1.70i,1.70i]$ &1&1\\
+W10& $[-4.1,0]$ & $[-1.78i,1.78i]$ &1&1\\
+W18& $[-6.0,0]$ & $[-4.50i,4.50i]$ &1&1\\
+W19& $[-7.5,0]$ & $[-9.00i,9.00i]$ &1&4\\
+W20& $[-8.1,0]$ & $[-4.60i,4.60i]$ &1&1\\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Proof of the interval bounds}
+For $u\ge0$, form the polynomials
+\[
+ U(u)=\frac{P(-u)^2-1}{u},\qquad
+ V(u)=\frac{P(i\sqrt u)P(-i\sqrt u)-1}{u^{\lfloor p/2\rfloor+1}} .
+\]
+The product is even in $\sqrt u$. Since $P(\xi)=\exp(\xi)+O(\xi^{p+1})$, the coefficients removed in the second quotient vanish exactly at the certified root. Retain interval enclosures of the remaining coefficients over the whole box. For $S(u)=\sum_{j=0}^d c_j u^j$ on $[0,L]$, its Bernstein coefficients are \cite{bern}
+\[
+ \beta_k=\sum_{j=0}^k c_j L^j\binom{k}{j}\big/\binom{d}{j},\qquad 0\le k\le d.
+\]
+Indeed, insert the expression for $\beta_k$ into $\sum_k\beta_k\binom dk t^k(1-t)^{d-k}$. The identity $\binom dk\binom kj=\binom dj\binom{d-j}{k-j}$ and the binomial theorem give $S(Lt)$. Use the real radius for $U$ and the squared imaginary radius for $V$. If a sign is inconclusive, bisect by de Casteljau subdivision. All upper endpoints become negative on the pieces listed. The Bernstein basis is nonnegative and sums to one, giving strict stability away from zero and equality at zero. \hfill$\square$
+
+\subsection{Two convergence checks}
+At 50-digit precision we integrated $y'=y^2$, $y(0)=1$ to $t=1/2$ and the rotation $R(t)=R_z(t)R_x(t^2/2)$ to $t=1$. Its spatial angular velocity is $(t\cos t,t\sin t,1)$. The latter test uses a stage exponential acting on the left and advances time with unit derivative, illustrating the transfer result of \cite[Theorem 2]{transfer}. For W18, increasing the step count from 32 to 64 reduced scalar error from $1.60\times10^{-13}$ to $2.58\times10^{-15}$ and rotation Frobenius error from $3.72\times10^{-15}$ to $5.80\times10^{-17}$. The supplement reports all five methods.
+
+\subsection{Error at a fixed function-evaluation budget}
+For a nonlinear test with coupled components, identify $\R^2$ with $\mathbb C$ and integrate
+\[
+ z'=(1+i-|z|^2)z,\qquad z(0)=1,\qquad 0\le t\le2\pi .
+\]
+The exact solution is $\exp(it)$. With budget $M$, take $\lfloor M/s\rfloor$ equal steps, spending at most $M$ right-hand-side evaluations. We included classical four-stage RK4 and Yan's YRK135 \cite{yan}, with the latter coefficients as transcribed in \cite[Appendix A, pp.~33--34 of the preprint]{group}. The error is $|z_{\rm end}-1|$ at 50-digit working precision using the stored decimal coefficients.
+
+\begin{table}[htbp]\centering\small
+\caption{Final error versus evaluation budget. The last column is the log error ratio divided by the log step-count ratio for the final two runs. W19 uses 342, 703, 1,425 and 2,869 evaluations. YRK135 uses 351, 715, 1,430 and 2,873. The other methods use the full budgets.}\label{tab:6}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lrrrrr}
+\toprule
+ & $M=360$ & $720$ & $1,440$ & $2,880$ & Slope\\
+\midrule
+RK4&$\e{1.45}{-6}$&$\e{9.06}{-8}$&$\e{5.66}{-9}$&$\e{3.54}{-10}$&4.00\\
+YRK135&$\e{7.05}{-7}$&$\e{1.79}{-8}$&$\e{5.29}{-10}$&$\e{1.57}{-11}$&5.04\\
+W09&$\e{5.14}{-7}$&$\e{1.50}{-8}$&$\e{4.52}{-10}$&$\e{1.39}{-11}$&5.03\\
+W10&$\e{6.73}{-8}$&$\e{1.77}{-9}$&$\e{5.04}{-11}$&$\e{1.50}{-12}$&5.07\\
+W18&$\e{2.72}{-7}$&$\e{4.00}{-9}$&$\e{6.01}{-11}$&$\e{9.19}{-13}$&6.03\\
+W19&$\e{1.78}{-8}$&$\e{2.52}{-10}$&$\e{3.73}{-12}$&$\e{5.67}{-14}$&5.98\\
+W20&$\e{1.67}{-8}$&$\e{2.72}{-10}$&$\e{4.33}{-12}$&$\e{6.83}{-14}$&5.99\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+At all four budgets W09 and W10 have smaller errors than YRK135 on this problem. At $M=720$, W10 makes 72 steps and YRK135 makes 55. Their errors differ by a factor of approximately ten. W19 has smaller errors than W18 at each budget. At $M=720$, W10 also has smaller error than W18 despite its lower order. An earlier 13-stage fifth-order method of Yan \cite[Table II]{yan} targeted special behavior on linear problems. Stage count alone cannot compare those design goals. Timings, memory traffic, internal amplification and sensitivity to rounding require separate tests. For instance, the magnitude of $A_{14}$ in W18 exceeds nine.
+
+\section{Discussion}
+The first universal dependencies have a simple source. The two-register update forces a perpendicularity relation on triples of coordinates. Grafting makes its consequences visible far beyond the first affected order. Through order eleven, the resulting polynomial rules describe all universal relations, since the complementary coordinates fill an open set at an explicit finite stage count.
+
+Do triples and lifts generate the ideal at every order? Does the parameter lower bound always give the first stage count of full generic rank? The existence of regular solutions at $s_p$ for $7\le p\le11$ is a separate question. Even at orders five and six the minimum stage count without a rank constraint merits further study. Section~\ref{sec:short} explains why a dimension count cannot resolve that question.
+
+The reduction is most directly useful when designing coefficients. Once a scheme has been chosen, its cost per step is set by \eqref{eq:step}. Fewer independent equations do not reduce that cost automatically. Nor does algebraic independence rule out encoding several real equations by a single sum of squares. The count concerns a polynomial coordinate system.
+
+
+\section{Verification and reproducibility}\label{sec:verify}
+The supplement contains the full coefficient strings, the retained indices and a triangular reconstruction program. The rank proof connects the computed determinants to the actual weight functions. Separate Lean proofs connect real residuals and derivatives to interval bounds.
+
+\subsection{Proof certificates}
+The proof uses Lean 4.24.0 \cite{lean} and Mathlib \cite{mathlib}. The register invariant and the hand-sized order-six model in \code{Williamson.lean} use only the Lean standard library. The discrete identity holds over a commutative ring. The real-valued theorem \code{exact\_identity} proves preservation along any differentiable path satisfying the indicated coordinate equations, starting at the origin.
+
+For the upper bound, each row certificate starts with a triple and records every lift. The checker sorts the child lists and verifies the proposed attachments before using a row. It then checks integer linear combinations of these rows. To recover $z_j$, it verifies a nonzero coefficient $c$ and that subtracting $c z_j$ leaves only terms in coordinates already known. Clearing denominators in the row combinations avoids any need to trust a pivoting routine. The proof constructs a polynomial from rational constants, retained variables, addition and multiplication. Its input type permits only retained indices.
+
+The general soundness theorems \code{construct} and \code{recovers} use the standard Lean axioms. The finite applications \code{polynomial\_recovery} and \code{order\_reduction} also use \code{native\_decide}, which trusts Lean's compiler for Boolean evaluation. In \code{Enumeration.lean} a closure check verifies that adjoining any child within the weight limit gives a valid row. Induction over forests then encodes every tree of size at most eleven. The proof checks representatives for the reverse direction, tree factorials, equality up to permutations of child codes and agreement of both recurrences. The theorem \code{tree\_reduction} equates the retained targets to the targets on the inductive tree type for each cutoff.
+
+\subsection{From determinants to independence}
+There are three implementations of Table~\ref{tab:3}. The program \code{audit.py} performs rational elimination and evaluates the determinant witnesses with \code{jacobian.cpp} and FLINT \cite{flint}. A Lean executable, \code{Minors.lean}, implements modular product differentiation and Gaussian elimination with machine words. An additional NumPy and FLINT check uses a different 602-stage vector through degree ten.
+
+The third implementation of the displayed witnesses is part of a proof. It carries residues as natural numbers, checks each proposed pivot inverse and verifies the determinant by row operations in a quotient ring. A simultaneous integral lift of values and gradients identifies the lifted matrix with the real strict derivative on the selected slice. Nonzero reduction implies a nonzero real determinant. The inverse function argument and polynomial recovery then give an explicit rational algebra isomorphism in \code{RankAlgebra.lean}, sending each indeterminate to the corresponding retained output on all nonempty coefficient lists with $A_1=0$. The order-eleven instance is \code{order\_eleven\_algebra}. The isomorphism \code{tree\_algebra\_eleven} applies to the algebra generated by the inductive trees themselves. The finite proof of all eleven witnesses uses \code{native\_decide} with a native library built from the same Lean definitions. It trusts Lean's compiler and the native toolchain. The classical B-series order criterion is used externally.
+
+\subsection{Root and stability certificates}
+The programs \code{verify.py} and \code{stability.py} give the interval bounds of Tables~\ref{tab:4} and~\ref{tab:5}. A second implementation in Lean uses integer intervals with common denominator $10^{120}$ and outward rounding. For each method it tests a supplied rational approximate inverse against the interval Jacobian. The finite assertion \code{integer\_replay} checks bounds $\eta<10^{-84}$ and $\rho<10^{-27}$, exclusion of zero for the next chain defect, and both Bernstein sign tests. The theorem \code{box\_root} gives existence and uniqueness under the analytic contraction hypotheses. \code{Endpoints.lean} proves enclosure for the scalar interval operations and the addition and product rules for one derivative component. A second, dimension-indexed checker propagates interval enclosures of the values and Fr\'echet derivatives for the same table recurrence. Its proofs give a displacement bound of $10^{-84}$ and derivative error at most $10^{-27}$ in all five cubes. The latter bound makes the preconditioned derivative invertible, hence also the square preconditioner and active derivative. The theorem \code{verified\_root} applies the contraction argument to the real residuals. The theorem \code{verified\_chart} supplies local coordinates in which the order locus is given by setting the first $r_p$ coordinates to zero. The sharper entries in Table~\ref{tab:4} come from the separate numerical calculations.
+
+Lean also proves the Bernstein conversion and subdivision rules, checks all ten upper polynomials with rational arithmetic and transfers their strict negativity to real arguments. A coefficient recurrence and convolution connect those bounds to the complex scalar step. The exact chain conditions cancel the required low powers. The theorem \code{exact\_tree\_order} combines uniqueness on each slice, the targets for every inductive tree through the stated order, failure at the next order, invertibility and both axis intervals. These proofs use native evaluation for finite checks. The splitting examples in Section~\ref{sec:short} and the convergence experiments rely on separate computations.
+
+As a further numerical check, \code{tableau.py} independently forms the full Butcher matrix. The maximum absolute residual across all classical conditions at each of the five decimal centers is below $1.4\times10^{-86}$. The existence proof uses the interval enclosures.
+
+\subsection{Enumeration and data availability}
+For a direct count, let $a_d$ be the number of trees of size $d$. A root has an unordered multiset of children. For each possible child of size $j$, the allowed multiplicities contribute the factor $1/(1-x^j)$. Thus
+\[
+ a_1=1,\qquad a_d=[x^{d-1}]\prod_{j=1}^{d-1}(1-x^j)^{-a_j}\quad(d>1).
+\]
+The resulting counts, recomputed by \code{Counting.lean} and shown in Table~\ref{tab:2}, provide a check independent of the two tree generators. By induction each entry with a sorted list of earlier indices gives a valid tree. Strict ordering excludes duplicates, and equality of the counts leaves no missing tree.
+
+All data needed to rerun the proofs from the reported candidates accompany this manuscript. The scripts start from the centers and do not require the multistart optimization history. The file \code{rules.json} encodes each reconstruction as an index and a list of rational multiples of forest monomials. Rules are in evaluation order. A separate rational tableau and interval implementation checks the five boxes, and a 75-digit calculation checks the comparison table. The release includes instructions, dependency versions and a record of the literature search. See \doi{10.5281/zenodo.25770052} and the \href{https://github.com/nicholasoxford/williamson-rk-polynomial-relations}{source repository}.
+
+\section*{Acknowledgments}
+The author acknowledges the role of Alexei Bazavov's work on two-register schemes in motivating this investigation. The ordered-word derivation in Section~\ref{sec:shuffle} draws on Amos Poznanski's exchange identity. The computational checks use the open-source Lean, Mathlib, FLINT, Arb, NumPy and mpmath projects. No endorsement by the cited researchers is implied.
+
+\section*{Use of artificial intelligence}
+Nicholas Oxford directed the project. OpenAI ChatGPT and Codex contributed substantially to the mathematical exploration, the derivations, the search for coefficient sets, the verification programs, the Lean proofs, the literature comparison and the writing of this manuscript. Much of the mathematical and written material was generated by these systems. The work is presented for independent human review. Neither a computational check nor a literature search establishes priority.
+
+\clearpage
+\appendix
+\section{The 18-stage method}
+Table~\ref{tab:w18} gives the coefficients in the convention of \eqref{eq:step}. The first column of coefficients multiplies the previous increment. The second scales the updated increment before adding it to the state. All 35 free entries vary in the proof of Theorem~\ref{th:roots}. The rounded entries below are intended for inspecting the recurrence. The interval proof requires the full decimal strings in \code{w18.json} and radius $10^{-42}$.
+
+\begin{table}[htbp]\centering\small
+\caption{W18 center rounded to 17 significant digits.}\label{tab:w18}
+\begin{tabular}{rrr}
+\toprule
+$i$ & \multicolumn{1}{c}{$A_i$} & \multicolumn{1}{c}{$B_i$}\\
+\midrule
+1&$ 0$&$ \phantom{-}0.037294022539162614$\\
+2&$ -0.39118535732150758$&$ \phantom{-}0.10778079505593477$\\
+3&$ -0.75468240711719422$&$ \phantom{-}0.11248363711047650$\\
+4&$ -1.4399737066893678$&$ \phantom{-}0.43889287831010277$\\
+5&$ -2.1970663461700876$&$ \phantom{-}0.25140065456478378$\\
+6&$ -1.0711229485762488$&$ \phantom{-}0.21937141626501679$\\
+7&$ -1.6197345888084868$&$ -0.13332096572525911$\\
+8&$ -1.8328866840383604$&$ -0.076601595339621007$\\
+9&$ -0.51725120584836561$&$ \phantom{-}0.13522312257447106$\\
+10&$ -0.61544637815098908$&$ \phantom{-}0.24070097685676818$\\
+11&$ -0.94246478158164206$&$ \phantom{-}0.19265953678979273$\\
+12&$ -0.47763943828783334$&$ \phantom{-}0.032815905791853088$\\
+13&$ -1.2159755560513775$&$ \phantom{-}0.64721170995766655$\\
+14&$ -9.2308599267629166$&$ \phantom{-}0.044108816367285335$\\
+15&$ \phantom{-}0.97524048788838644$&$ \phantom{-}0.031371757302768437$\\
+16&$ -0.079994364300268005$&$ \phantom{-}0.028290240887124601$\\
+17&$ -0.71726928722999052$&$ \phantom{-}0.15716233481837820$\\
+18&$ -1.7024819988515109$&$ \phantom{-}0.13168628390222310$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{pitch} Anonymous, \emph{Order transfer through six for Williamson low-storage Runge--Kutta methods}, preprint, version 1.0.0-candidate, Evidence Press, October 20, 2026. \doi{10.5281/zenodo.23501588}.
+\bibitem{group} A. Bazavov, Commutator-free Lie group methods with minimum storage requirements and reuse of exponentials, \emph{BIT Numer. Math.} \textbf{62} (2022), 745--771. \arxiv{2007.04225}. \doi{10.1007/s10543-021-00892-x}.
+\bibitem{factor} A. Bazavov, \emph{2N-storage Runge--Kutta methods: $c$-reflection symmetry and factorization of the Butcher tableau}, preprint, 2025. \arxiv{2506.08444}.
+\bibitem{bit} A. Bazavov, 2N-storage Runge--Kutta methods: Order conditions, general properties and some analytic solutions, \emph{BIT Numer. Math.} \textbf{66} (2026), article 38. \doi{10.1007/s10543-026-01139-3}.
+\bibitem{transfer} A. Bazavov, \emph{2N-storage Runge--Kutta methods: Relation to commutator-free Lie group methods at any order}, preprint, December 24, 2026. \arxiv{2612.41414v1}.
+\bibitem{compose} S. Blanes, F. Casas and M. Thalhammer, Splitting and composition methods with embedded error estimators, \emph{Appl. Numer. Math.} \textbf{146} (2019), 400--415. \doi{10.1016/j.apnum.2019.07.022}.
+\bibitem{dsplitv1} S. Blanes and A. Escorihuela-Tom\`as, \emph{D-splitting methods: 2N-storage embedded explicit Runge--Kutta methods at any order using splitting methods}, version 1, April 3, 2026. \arxiv{2604.03457v1}.
+\bibitem{dsplit} S. Blanes and A. Escorihuela-Tom\`as, \emph{D-splitting methods: 2N-storage embedded explicit pseudo-geometric Runge--Kutta methods using splitting methods}, version 2, July 7, 2026. \arxiv{2604.03457v2}.
+\bibitem{butcher} J. C. Butcher, Coefficients for the study of Runge--Kutta integration processes, \emph{J. Austral. Math. Soc.} \textbf{3} (1963), 185--201. \doi{10.1017/S1446788700027932}.
+\bibitem{lean} L. de Moura and S. Ullrich, The Lean 4 theorem prover and programming language, in \emph{Automated Deduction---CADE 28}, Lecture Notes in Computer Science \textbf{12699}, Springer, 2021, 625--635. \doi{10.1007/978-3-030-79876-5_37}.
+\bibitem{bern} R. T. Farouki, The Bernstein polynomial basis: A centennial retrospective, \emph{Comput. Aided Geom. Design} \textbf{29} (2012), 379--419. \doi{10.1016/j.cagd.2012.03.001}.
+\bibitem{flint} The FLINT team, \emph{FLINT: Fast Library for Number Theory}, version 3.6.0, 2026. \url{https://flintlib.org}.
+\bibitem{arb} F. Johansson, Arb: Efficient arbitrary-precision midpoint-radius interval arithmetic, \emph{IEEE Trans. Comput.} \textbf{66} (2017), 1281--1292. \doi{10.1109/TC.2017.2690633}.
+\bibitem{kennedy} C. A. Kennedy, M. H. Carpenter and R. M. Lewis, Low-storage, explicit Runge--Kutta schemes for the compressible Navier--Stokes equations, \emph{Appl. Numer. Math.} \textbf{35} (2000), 177--219. \doi{10.1016/S0168-9274(99)00141-5}.
+\bibitem{ket} D. I. Ketcheson, Runge--Kutta methods with minimum storage implementations, \emph{J. Comput. Phys.} \textbf{229} (2010), 1763--1773. \doi{10.1016/j.jcp.2009.11.006}.
+\bibitem{lystad} T. A. Lystad, \emph{Order-three transfer for Williamson 2N-storage Runge--Kutta methods at arbitrary stage count}, 2026. \href{https://github.com/arex1337/williamson-order-three}{Manuscript and verification repository}. Manuscript \doi{10.5281/zenodo.21770872}.
+\bibitem{mathlib} The mathlib Community, The Lean mathematical library, in \emph{Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs}, ACM, 2020, 367--381. \doi{10.1145/3372885.3373824}.
+\bibitem{poz} A. Poznanski, \emph{Order transfer for Williamson methods on Lie groups: A path-space proof and three seventh-order identities}, preprint, December 14, 2026, pp.~5--6. \href{https://github.com/PalomarArchive/atp89--williamson-bazavov-order-transfer--2b55a584157f/blob/5230b8e70037d2cf44876af0e4ca275d5802328f/paper.pdf}{Archived manuscript, commit \code{5230b8e}}, also linked in \cite[ref.~6]{transfer}.
+\bibitem{rump} S. M. Rump, Verification methods: Rigorous results using floating-point arithmetic, \emph{Acta Numer.} \textbf{19} (2010), 287--449. \doi{10.1017/S096249291000005X}.
+\bibitem{salvi} C. Salvi, J. Diehl, T. Lyons, R. Preiss and J. Reizenstein, A structure theorem for streamed information, \emph{J. Algebra} \textbf{634} (2023), 911--938. \doi{10.1016/j.jalgebra.2023.07.024}.
+\bibitem{chapter} \emph{Forward order for general Williamson coefficients}, unsigned chapter in Luke Thompson's LeanBSeries repository, November 28, 2026. \href{https://github.com/luke-a-thompson/LeanBSeries/blob/7a5bdcdf1c704079df8ec91e381e2fd65dc7df4c/williamson_order_transfer.pdf}{Manuscript at commit \code{7a5bdcd}}.
+\bibitem{will} J. H. Williamson, Low-storage Runge--Kutta schemes, \emph{J. Comput. Phys.} \textbf{35} (1980), 48--56. \doi{10.1016/0021-9991(80)90033-9}.
+\bibitem{yan} Y.-A. Yan, Low-storage Runge--Kutta method for simulating time-dependent quantum dynamics, \emph{Chin. J. Chem. Phys.} \textbf{30} (2017), 277--286. \doi{10.1063/1674-0068/30/cjcp1703025}.
+\bibitem{yoshida} H. Yoshida, Construction of higher order symplectic integrators, \emph{Phys. Lett. A} \textbf{150} (1990), 262--268. \doi{10.1016/0375-9601(90)90092-3}.
+\end{thebibliography}
+\end{document}

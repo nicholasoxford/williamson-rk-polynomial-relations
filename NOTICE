@@ -1,0 +1,15 @@
+Polynomial relations among Williamson Runge–Kutta weights through order eleven
+Copyright 2026 Nicholas Oxford
+https://orcid.org/0009-0002-1234-468X
+
+Prepared with extensive assistance from OpenAI ChatGPT and Codex.
+The preprint, research data and explanatory text are licensed under CC BY 4.0.
+Original code and formal proofs in this repository are licensed under Apache 2.0.
+Third-party dependencies remain under their respective licenses and are not bundled.
+
+The YRK135 comparison uses coefficients from Y.-A. Yan (2017) as printed
+in A. Bazavov, arXiv:2007.04225, Appendix A. The shorter examples use the
+2N-S6 data of S. Blanes and A. Escorihuela-Tomàs, arXiv:2604.03457v1,
+and H. Yoshida's solution A as tabulated by S. Blanes, F. Casas and
+M. Thalhammer (2019). See the manuscript and docs/prior-art.md for references.
+No affiliation or endorsement by these researchers is implied.

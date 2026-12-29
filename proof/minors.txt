@@ -1,0 +1,11 @@
+n=1 r=1 residue=1
+n=2 r=2 residue=999834
+n=4 r=4 residue=738747
+n=8 r=8 residue=243541
+n=17 r=17 residue=994029
+n=37 r=35 residue=65026
+n=85 r=76 residue=453425
+n=200 r=164 residue=725057
+n=486 r=362 residue=422355
+n=1205 r=803 residue=843338
+n=3047 r=1808 residue=363845

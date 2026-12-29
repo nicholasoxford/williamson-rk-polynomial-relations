@@ -1,0 +1,20 @@
+w09.json step <= [4.95681e-86 +/- 3.98e-92] contraction <= [7.10413e-33 +/- 3.72e-39]
+Certified order 5 stages 9 free parameters 0 next chain defect [0.00074598350 +/- 3.85e-12]
+stable real to -3.2 pieces 1
+stable imaginary through 1.7 pieces 1
+w18.json step <= [4.85795e-86 +/- 8.57e-93] contraction <= [9.70159e-29 +/- 1.54e-35]
+Certified order 6 stages 18 free parameters 0 next chain defect [4.1271279e-6 +/- 1.51e-15]
+stable real to -6.0 pieces 1
+stable imaginary through 4.5 pieces 1
+w19.json step <= [4.27180e-86 +/- 4.10e-92] contraction <= [2.14559e-29 +/- 1.09e-35]
+Certified order 6 stages 19 free parameters 2 next chain defect [7.1851221e-7 +/- 3.65e-15]
+stable real to -7.5 pieces 1
+stable imaginary through 9.0 pieces 4
+w10.json step <= [2.68217e-86 +/- 2.75e-92] contraction <= [1.50225e-34 +/- 9.46e-41]
+Certified order 5 stages 10 free parameters 2 next chain defect [6.6450064e-5 +/- 2.49e-13]
+stable real to -4.1 pieces 1
+stable imaginary through 1.78 pieces 1
+w20.json step <= [4.62093e-86 +/- 2.96e-93] contraction <= [3.03479e-29 +/- 1.66e-35]
+Certified order 6 stages 20 free parameters 4 next chain defect [1.5812658e-7 +/- 2.19e-15]
+stable real to -8.1 pieces 1
+stable imaginary through 4.6 pieces 1

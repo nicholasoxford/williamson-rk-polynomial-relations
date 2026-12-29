@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Cite this archived version or the exact revision used. Extensive assistance from OpenAI ChatGPT and Codex. The paper and research data are licensed CC BY 4.0."
+title: "Polynomial relations among Williamson Runge–Kutta weights through order eleven"
+type: software
+version: "1.0.0"
+doi: "10.5281/zenodo.25770052"
+date-released: 2026-12-29
+license: Apache-2.0
+url: "https://github.com/nicholasoxford/williamson-rk-polynomial-relations/releases/tag/v1.0.0"
+authors:
+  - family-names: Oxford
+    given-names: Nicholas
+    orcid: "https://orcid.org/0009-0002-1234-468X"
+repository-code: "https://github.com/nicholasoxford/williamson-rk-polynomial-relations"
+abstract: >-
+  Preprint and reproducible verification of the polynomial algebra generated
+  by classical elementary weights for Williamson's two-register recurrence
+  through order eleven. Includes Lean 4 proofs, exact triangular rules, modular
+  determinants, validated coefficient boxes and numerical experiments.
+keywords:
+  - Runge–Kutta methods
+  - low storage
+  - rooted trees
+  - algebraic independence
+  - interval arithmetic
+  - Lean 4

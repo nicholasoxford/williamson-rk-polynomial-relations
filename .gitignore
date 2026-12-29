@@ -1,0 +1,11 @@
+.DS_Store
+.venv/
+__pycache__/
+.lake/
+*.olean
+*.ilean
+*.aux
+*.out
+*.fls
+*.fdb_latexmk
+paper/*.log

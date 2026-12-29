@@ -1,0 +1,152 @@
+'Boxes.Validated.prefix_valid' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'Boxes.Validated.boxes_valid' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+       21.44 real        10.22 user         2.47 sys
+          1195573248  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              101167  page reclaims
+               34987  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+                3938  voluntary context switches
+              138506  involuntary context switches
+        132153218606  instructions retired
+         38074495267  cycles elapsed
+           253197952  peak memory footprint
+'Boxes.Validated.covers_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boxes.Validated.G_ok' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Lean.trustCompiler, Quot.sound]
+'Boxes.Validated.satisfies_iff' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.chain_fails' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.residual_bound' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.jacobian_bound' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.table_data' depends on axioms: [propext, Lean.ofReduceBool, Lean.trustCompiler]
+'Boxes.Validated.coeff_active' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.coeff_inactive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boxes.Validated.stages_injective' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.ambient_iff' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.strict_ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boxes.Validated.ambient_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.local_chart' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.verified_root' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.verified_chart' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.MatrixRoot.validated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Scalar.admissible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Scalar.enclosure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Scalar.polynomial_enclosure' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Scalar.upper_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Scalar.coeff_bound' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Scalar.axis_of_factorization' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Scalar.conv_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Scalar.low_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Scalar.scalar_polynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Scalar.norm_sq_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Scalar.chain_tree' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Scalar.chain_of_meets' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Scalar.next_defect' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Scalar.norm_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Scalar.negative_real' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Scalar.imaginary' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.decoded_stages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boxes.Validated.decoded_admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boxes.Validated.boxed_stability' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Boxes.Validated.exact_tree_order' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Williamson.Rank.tree_algebra_eleven : MvPolynomial (Fin 1808) ℚ ≃ₐ[ℚ] ↥(treeAlgebra 11)
+'Williamson.Rank.treePresentation_X' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Rank.tree_algebra_eleven' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]

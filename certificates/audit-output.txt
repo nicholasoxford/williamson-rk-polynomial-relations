@@ -1,0 +1,23 @@
+degree 1 trees 1 rows 0 pivots 0 cumulative dimension bound 1
+degree 2 trees 1 rows 0 pivots 0 cumulative dimension bound 2
+degree 3 trees 2 rows 0 pivots 0 cumulative dimension bound 4
+degree 4 trees 4 rows 0 pivots 0 cumulative dimension bound 8
+degree 5 trees 9 rows 0 pivots 0 cumulative dimension bound 17
+degree 6 trees 20 rows 2 pivots 2 cumulative dimension bound 35
+degree 7 trees 48 rows 7 pivots 7 cumulative dimension bound 76
+degree 8 trees 115 rows 27 pivots 27 cumulative dimension bound 164
+degree 9 trees 286 rows 90 pivots 88 cumulative dimension bound 362
+degree 10 trees 719 rows 291 pivots 278 cumulative dimension bound 803
+degree 11 trees 1842 rows 905 pivots 837 cumulative dimension bound 1808
+largest rule denominator 4
+p 1 stages 1 dimension 1 det mod 1000003 = 1
+p 2 stages 2 dimension 2 det mod 1000003 = 999834
+p 3 stages 3 dimension 4 det mod 1000003 = 738747
+p 4 stages 5 dimension 8 det mod 1000003 = 243541
+p 5 stages 9 dimension 17 det mod 1000003 = 994029
+p 6 stages 18 dimension 35 det mod 1000003 = 65026
+p 7 stages 39 dimension 76 det mod 1000003 = 453425
+p 8 stages 83 dimension 164 det mod 1000003 = 725057
+p 9 stages 182 dimension 362 det mod 1000003 = 422355
+p 10 stages 402 dimension 803 det mod 1000003 = 843338
+p 11 stages 905 dimension 1808 det mod 1000003 = 363845

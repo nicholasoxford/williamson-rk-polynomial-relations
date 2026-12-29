@@ -4,7 +4,7 @@
 
 [Paper (PDF)](paper/Williamson.pdf) · [LaTeX](paper/Williamson.tex) · [Archived release](https://doi.org/10.5281/zenodo.25770052) · [Lean proofs](proof/) · [Literature review](docs/prior-art.md) · [Verification guide](docs/verification.md)
 
-The [v1.0.0 release](https://github.com/nicholasoxford/williamson-rk-polynomial-relations/releases/tag/v1.0.0) preserves the preprint and its original verification. The [subsequent Lean proofs](docs/post-release.md) on this branch also verify the nonlinear one-step criterion through order eleven, the exact ideal of relations and the sharp generic rank thresholds.
+The [v1.0.0 release](https://github.com/nicholasoxford/williamson-rk-polynomial-relations/releases/tag/v1.0.0) preserves the preprint and its original verification. The [subsequent Lean proofs](docs/post-release.md) on this branch also verify the nonlinear one-step criterion through order eleven, the exact ideal of relations, the sharp generic rank thresholds and the [13- and 14-stage examples](docs/short-methods.md).
 
 How many classical elementary weights can vary independently when the coefficients and stage count of Williamson’s two-register recurrence are unrestricted? Through order eleven the 3,047 weights generate a polynomial algebra over the rationals on **1,808 retained weights**. The supplement gives all 1,239 reconstruction rules. For each truncation an explicit minor attains full row rank at the first stage count allowed by dimension.
 
@@ -32,7 +32,7 @@ python3 -m pip install -r certificates/requirements.txt
 bash verify-all.sh
 ```
 
-The first dependency download is several gigabytes. The verifier regenerates the reduction, compares the five Lean inputs byte for byte, checks rank, root and stability certificates, reruns the experiments and compiles the Lean proofs into a new temporary directory. It builds a native library directly from the Lean rank computation. The 1,808-row case takes several minutes and can run silently. See [individual commands, data formats and expected outputs](docs/verification.md).
+The first dependency download is several gigabytes. The verifier regenerates the reduction, compares the five original Lean inputs and two additional certificates byte for byte, checks rank, root and stability certificates, reruns the experiments and compiles the Lean proofs into a new temporary directory. It builds a native library directly from the Lean rank computation. The 1,808-row case takes several minutes and can run silently. See [individual commands, data formats and expected outputs](docs/verification.md).
 
 A quick independent check needs only Python’s standard library.
 
@@ -52,8 +52,9 @@ Rebuild the self-contained manuscript with two passes of `pdflatex Williamson.te
 - [ClassicalOrder.lean](proof/ClassicalOrder.lean) proves the two-sided one-step norm bound for arbitrary finite-dimensional real autonomous systems with a sufficiently differentiable field. It also proves that each certified root fails at the next order.
 - [RawIdeal.lean](proof/RawIdeal.lean) proves that the checked triples and lifts generate all universal rational polynomial relations at each cutoff. [StageRank.lean](proof/StageRank.lean) proves optimal stage counts for generic full rank.
 - [DirectShear.lean](proof/DirectShear.lean) excludes the direct and averaged shear parametrizations throughout the five active cubes in the stated stage order.
+- [ShortOrder.lean](proof/ShortOrder.lean) and [ShortFamilies.lean](proof/ShortFamilies.lean) prove exact classical order six for real solutions in the two cited families at 13 and 14 stages.
 
-The short-method enclosures, the Yoshida composition argument and the numerical experiments use separate computations or mathematical arguments. The real root proofs use uniform upper bounds of 10⁻⁸⁴ for the center correction and 10⁻²⁷ for the derivative error. The sharper bounds in the paper use independent validated calculations.
+The 486-stage composition argument and the numerical experiments use separate computations or mathematical arguments. The real root proofs use uniform upper bounds of 10⁻⁸⁴ for the center correction and 10⁻²⁷ for the derivative error. The sharper bounds in the paper use independent validated calculations.
 
 Finite proofs using `native_decide` trust Lean’s compiler and the native toolchain. The [proof guide](proof/README.md) details dependencies. OpenAI ChatGPT and Codex contributed substantially to mathematical reasoning, searches, implementation, verification and writing under Nicholas Oxford’s direction. Human review is partial. This preprint is offered for independent review.
 

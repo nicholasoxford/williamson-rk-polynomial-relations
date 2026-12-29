@@ -12,4 +12,9 @@ python3 "$tmp/certificates/box_data.py"
 for f in children raw steps keep boxes; do
   cmp "proof/data/$f.txt" "$tmp/proof/data/$f.txt"
 done
-echo 'All five proof input files regenerated identically.'
+echo 'The five original proof input files regenerated identically.'
+python3 scripts/make_short.py "$tmp/proof/data"
+for f in short13 short14; do
+  cmp "proof/data/$f.txt" "$tmp/proof/data/$f.txt"
+done
+echo 'Both short-method certificate files regenerated identically.'

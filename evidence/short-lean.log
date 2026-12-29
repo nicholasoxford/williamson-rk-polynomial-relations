@@ -1,0 +1,50 @@
+Checking ShortBase
+Checking ShortData
+Checking ShortPoly
+Checking ShortFixed
+'Williamson.Short.unique_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Short.exists_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Short.apart_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShortFlow
+'Williamson.Short.length_scheme' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Short.first_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Short.result_sound' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking ShortRelations
+'Williamson.Short.targets' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking ShortChecks
+'Williamson.Short.check14' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Short.check13' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking ShortOrder
+'Williamson.Short.existence' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Short.shorter_methods' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking ShortFamilies
+'Williamson.Short.averaged_family' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Short.sevenfold_family' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]

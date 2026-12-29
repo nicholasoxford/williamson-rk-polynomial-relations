@@ -42,6 +42,7 @@ The last command compiles the proofs in an empty temporary directory, reports ax
 | TableFlow, TableStep, TableOrder, OrderNecessity, OrderBoxes | Polynomial test systems, arbitrary-order necessity, and an explicit next-order failure |
 | FlowError, SmoothTaylor, TreeExpansion, Children, Directions, SeriesTaylor, SeriesStep, SeriesFlow, ClassicalOrder | Analytic remainder estimates and the classical one-step order criterion for every cut through eleven |
 | Shear, ShearSeparation, DirectShear | Exact conversion and separation of the five boxes in the given order |
+| ShortBase, ShortData, ShortPoly, ShortFixed, ShortFlow, ShortRelations, ShortChecks, ShortOrder, ShortFamilies | [13- and 14-stage existence proofs](../docs/short-methods.md) with real boxes and exact classical order six |
 | Minors.lean | Separate compiled arithmetic check of all eleven modular minors |
 
 The main finite equivalence is Williamson.Certificate.order_reduction. At the largest truncation, order_eleven states that 1,808 distinct retained coordinates attain their exact targets if and only if all 3,047 coordinates do. This statement concerns the supplied tree table. The proof of polynomial_recovery constructs expressions whose variable type is restricted to retained entries. The syntax does not require expanding a large polynomial into monomials.
@@ -51,10 +52,11 @@ The main finite equivalence is Williamson.Certificate.order_reduction. At the la
 - children.txt stores each tree as its index followed by its child indices. keep.txt lists retained indices. All indices are zero based.
 - raw.txt supplies the triples, attachment indices and subsequent lifts. steps.txt supplies integer combinations with their pivots. The general proofs check that the inferred equations hold and that the solve uses only known entries.
 - boxes.txt contains five blocks. Each begins with order and interval endpoints in hundredths, then the active indices and the center entries, followed by rows of a preconditioning matrix. Entries of centers and matrices are integers in units of 10^(-120). The test uses radius 10^(-42). The preconditioner is a hint whose accuracy is tested on the whole active box.
+- short13.txt and short14.txt encode the two [shear certificates](../docs/short-methods.md).
 - The full research archive includes the generators and an exact regeneration check. No solver or Python library is needed to check these supplied inputs with Lean.
 
 The general proofs report only standard Lean axioms. Finite calculations using native_decide additionally trust the Lean compiler via Lean.ofReduceBool and Lean.trustCompiler. No custom axiom, sorry or admitted proof is used. The native determinant executable separately checks equality against a fixed list of residues and exits with an error on a mismatch.
 
 The proof of independence connects the natural-number rank implementation to the real derivative. The older machine-word executable serves as a cross-check. The new proof of tree completeness uses the inductive type and the finite closure test, independently of the count formula. The proof of exact_tree_order takes membership in the supplied tables as its only hypothesis. It connects the real coefficients, the inductive rooted-tree order equations and the scalar two-register recurrence. The theorem verified_chart treats the full coefficient space. See [real roots](../docs/box-verification.md) and [stability](../docs/numerical-audit.md). The Lean estimates are deliberately coarser than the numerical bounds in Table 4.
 
-The [post-release supplement](../docs/post-release.md) gives the precise finite-dimensional hypotheses of the order proof. The stated order is local. The global accumulation of errors, the construction of shorter solutions in Section 7 and the experimental comparisons need separate arguments.
+The [post-release supplement](../docs/post-release.md) gives the precise finite-dimensional hypotheses of the order proof. The stated order is local. The global accumulation of errors, the 486-stage recursive argument and the experimental comparisons need separate arguments.

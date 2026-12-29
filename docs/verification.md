@@ -14,7 +14,7 @@ Start from a clean release. The root README gives the environment setup. Lean an
 | Step | Implementation and scope |
 |---|---|
 | `bash reproduce.sh` | Run the original numerical suite, including C++ differentiation, exact symbolic reduction, two modular rank checks, Arb enclosures and experiments. |
-| `bash verify-data.sh` | Regenerate the five proof input tables from the coefficient files and symbolic construction in a temporary directory. Compare every byte. |
+| `bash verify-data.sh` | Regenerate the five original proof input tables and two [short-method certificates](short-methods.md) in a temporary directory. Compare every byte. |
 | `python3 scripts/check_paper.py` | Check the historical archive and both manifests, tree labels, factorials, dimensions, determinant transcriptions and the 36 rounded W18 entries in the appendix. |
 | `python3 scripts/check_boxes.py certificates` | Rebuild the classical tableau and its derivatives with integer intervals and exact rational bounds. Check all five active boxes, center residuals, dimensions, chain failures and ten real/imaginary stability intervals. A decimal approximate inverse is tested, then the inverse error is bounded via a geometric series. |
 | `python3 scripts/check_experiments.py certificates` | Check all 28 printed oscillator errors and seven slopes using tableau evaluation at 75 digits. Recompute scalar errors and rotation errors using quaternions. |
@@ -25,7 +25,7 @@ Start from a clean release. The root README gives the environment setup. Lean an
 
 The [environment](../evidence/environment.txt) and [local replay](../evidence/verification.log) document the verification. The log combines runs of the individual checks. See [additional Lean theorems](../evidence/extended-lean.log) for the analytic, stability and inductive-tree results. Additional output files in certificates give small reference transcripts.
 
-The [post-release proofs](post-release.md) extend the archived result. See the [additional compiler output](../evidence/post-release.log) and [GitHub verification runs](https://github.com/nicholasoxford/williamson-rk-polynomial-relations/actions).
+The [post-release proofs](post-release.md) extend the archived result. See the [additional compiler output](../evidence/post-release.log), [short-method proofs](../evidence/short-lean.log) and [GitHub verification runs](https://github.com/nicholasoxford/williamson-rk-polynomial-relations/actions).
 
 ## Which result is which?
 

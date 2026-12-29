@@ -19,3 +19,8 @@ for file in TableFlow TableStep TableOrder OrderNecessity OrderBoxes FlowError S
   lean -DwarningAsError=true -s 65536 -o "$out/$file.olean" "$PWD/$file.lean"
 done
 echo 'Verified the nonlinear one-step criterion through degree eleven and exact classical order for the five tables.'
+for file in ShortBase ShortData ShortPoly ShortFixed ShortFlow ShortRelations ShortChecks ShortOrder ShortFamilies; do
+  echo "Checking $file"
+  lean -DwarningAsError=true -s 65536 -o "$out/$file.olean" "$PWD/$file.lean"
+done
+echo 'Verified the 13- and 14-stage families and their exact classical order six.'

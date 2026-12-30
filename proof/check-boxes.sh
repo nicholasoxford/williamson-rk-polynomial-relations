@@ -24,3 +24,8 @@ for file in ShortBase ShortData ShortPoly ShortFixed ShortFlow ShortRelations Sh
   lean -DwarningAsError=true -s 65536 -o "$out/$file.olean" "$PWD/$file.lean"
 done
 echo 'Verified the 13- and 14-stage families and their exact classical order six.'
+for file in Composition TripleJump Shift Grading Merge RaiseOrder NextChain BoundedTree PlanarSeries PlanarTaylor PlanarStep GeneralOrder Yoshida; do
+  echo "Checking $file"
+  lean -DwarningAsError=true -s 65536 -o "$out/$file.olean" "$PWD/$file.lean"
+done
+echo 'Verified the tree criterion at arbitrary order, symmetric composition, exact order twelve at 486 stages and target attainment at 905 stages.'

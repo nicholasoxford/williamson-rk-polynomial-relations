@@ -34,4 +34,4 @@ Run `bash verify-all.sh` from the repository root. To regenerate just the numeri
 
 [ShortData](../proof/ShortData.lean) parses one polynomial per line. The lines hold the shear lengths, the coordinate polynomials of T and the multiplier polynomials in row-major order. A term is a signed numerator, a positive denominator and zero or more variable indices with repetition. Semicolons separate terms. [ShortPoly](../proof/ShortPoly.lean) proves the real evaluation rules for the sparse arithmetic. See the [compiled theorem and axiom report](../evidence/short-lean.log).
 
-The recursive order-raising argument for the 486-stage example and its numerical check are separate from these two formal existence proofs.
+The [486-stage example](composition.md) uses a separate recursive order-raising argument.

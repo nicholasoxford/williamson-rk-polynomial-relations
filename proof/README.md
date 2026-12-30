@@ -43,6 +43,8 @@ The last command compiles the proofs in an empty temporary directory, reports ax
 | FlowError, SmoothTaylor, TreeExpansion, Children, Directions, SeriesTaylor, SeriesStep, SeriesFlow, ClassicalOrder | Analytic remainder estimates and the classical one-step order criterion for every cut through eleven |
 | Shear, ShearSeparation, DirectShear | Exact conversion and separation of the five boxes in the given order |
 | ShortBase, ShortData, ShortPoly, ShortFixed, ShortFlow, ShortRelations, ShortChecks, ShortOrder, ShortFamilies | [13- and 14-stage existence proofs](../docs/short-methods.md) with real boxes and exact classical order six |
+| BoundedTree, PlanarSeries, PlanarTaylor, PlanarStep, GeneralOrder | Full tree criterion for the classical one-step estimate at arbitrary finite order |
+| Composition, TripleJump, Shift, Grading, Merge, RaiseOrder, NextChain, Yoshida | [Recursive order raising](../docs/composition.md), exact order twelve at 486 stages and attainment at 905 stages |
 | Minors.lean | Separate compiled arithmetic check of all eleven modular minors |
 
 The main finite equivalence is Williamson.Certificate.order_reduction. At the largest truncation, order_eleven states that 1,808 distinct retained coordinates attain their exact targets if and only if all 3,047 coordinates do. This statement concerns the supplied tree table. The proof of polynomial_recovery constructs expressions whose variable type is restricted to retained entries. The syntax does not require expanding a large polynomial into monomials.
@@ -59,4 +61,4 @@ The general proofs report only standard Lean axioms. Finite calculations using n
 
 The proof of independence connects the natural-number rank implementation to the real derivative. The older machine-word executable serves as a cross-check. The new proof of tree completeness uses the inductive type and the finite closure test, independently of the count formula. The proof of exact_tree_order takes membership in the supplied tables as its only hypothesis. It connects the real coefficients, the inductive rooted-tree order equations and the scalar two-register recurrence. The theorem verified_chart treats the full coefficient space. See [real roots](../docs/box-verification.md) and [stability](../docs/numerical-audit.md). The Lean estimates are deliberately coarser than the numerical bounds in Table 4.
 
-The [post-release supplement](../docs/post-release.md) gives the precise finite-dimensional hypotheses of the order proof. The stated order is local. The global accumulation of errors, the 486-stage recursive argument and the experimental comparisons need separate arguments.
+The [post-release supplement](../docs/post-release.md) gives the precise finite-dimensional hypotheses of the order proof. The stated order is local. Global accumulation of errors and experimental comparisons lie outside these theorems.

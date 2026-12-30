@@ -1,0 +1,62 @@
+Checking Composition
+Checking TripleJump
+'Williamson.Composition.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Composition.strang_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Shift
+'Williamson.Composition.shift_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Grading
+'Williamson.Composition.scale_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Composition.propagate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Composition.reverse_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Merge
+'Williamson.Composition.good_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Composition.good_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Composition.shears_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Composition.merged_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Composition.merged' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking RaiseOrder
+'Williamson.Composition.exact_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Composition.all_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking NextChain
+'Williamson.Composition.chain_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Composition.chain_factorial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Composition.ChainCheck.error_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Composition.next_chain' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Checking BoundedTree
+'Williamson.Certificate.Planar.smallFintype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.Planar.parent_data' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlanarSeries
+'Williamson.Certificate.Planar.fixed_directions' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlanarTaylor
+'Williamson.Certificate.Planar.substitution_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking PlanarStep
+'Williamson.Certificate.Planar.step_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.Planar.exact_series_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.Planar.exact_series' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking GeneralOrder
+'Williamson.Certificate.Planar.sufficient_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.Planar.one_step_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Certificate.Planar.smooth_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Yoshida
+'Williamson.Composition.classical_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Composition.order_twelve' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Composition.exact_twelve' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+'Williamson.Composition.target_905' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Composition.retained_905' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]
+Verified the tree criterion at arbitrary order, symmetric composition, exact order twelve at 486 stages and target attainment at 905 stages.

@@ -2,9 +2,9 @@
 
 **Nicholas Oxford** · [ORCID](https://orcid.org/0009-0002-1234-468X) · 29 December 2026 · Preprint v1.0.0
 
-[Paper (PDF)](paper/Williamson.pdf) · [LaTeX](paper/Williamson.tex) · [Archived release](https://doi.org/10.5281/zenodo.25770052) · [Lean proofs](proof/) · [Literature review](docs/prior-art.md) · [Verification guide](docs/verification.md)
+[Paper (PDF)](paper/Williamson.pdf) · [LaTeX](paper/Williamson.tex) · [Hexagon](https://hexagonmath.org/2612.11612v1) · [Archived release](https://doi.org/10.5281/zenodo.25770052) · [Lean proofs](proof/) · [Literature review](docs/prior-art.md) · [Verification guide](docs/verification.md)
 
-The [v1.0.0 release](https://github.com/nicholasoxford/williamson-rk-polynomial-relations/releases/tag/v1.0.0) preserves the preprint and its original verification. The [subsequent Lean proofs](docs/post-release.md) on this branch also verify the nonlinear one-step criterion through order eleven, the exact ideal of relations, the sharp generic rank thresholds and the [13- and 14-stage examples](docs/short-methods.md).
+The [v1.0.0 release](https://github.com/nicholasoxford/williamson-rk-polynomial-relations/releases/tag/v1.0.0) preserves the preprint and its original verification. The [subsequent Lean proofs](docs/post-release.md) on this branch also verify the ideal of relations and sharp generic rank thresholds through order eleven, the [13- and 14-stage examples](docs/short-methods.md), the [full tree criterion at arbitrary order and the 486-stage construction](docs/composition.md).
 
 How many classical elementary weights can vary independently when the coefficients and stage count of Williamson’s two-register recurrence are unrestricted? Through order eleven the 3,047 weights generate a polynomial algebra over the rationals on **1,808 retained weights**. The supplement gives all 1,239 reconstruction rules. For each truncation an explicit minor attains full row rank at the first stage count allowed by dimension.
 
@@ -53,8 +53,10 @@ Rebuild the self-contained manuscript with two passes of `pdflatex Williamson.te
 - [RawIdeal.lean](proof/RawIdeal.lean) proves that the checked triples and lifts generate all universal rational polynomial relations at each cutoff. [StageRank.lean](proof/StageRank.lean) proves optimal stage counts for generic full rank.
 - [DirectShear.lean](proof/DirectShear.lean) excludes the direct and averaged shear parametrizations throughout the five active cubes in the stated stage order.
 - [ShortOrder.lean](proof/ShortOrder.lean) and [ShortFamilies.lean](proof/ShortFamilies.lean) prove exact classical order six for real solutions in the two cited families at 13 and 14 stages.
+- [GeneralOrder.lean](proof/GeneralOrder.lean) proves the classical one-step criterion with the full set of tree conditions at any finite order. The polynomial reduction still has cutoff eleven.
+- [Yoshida.lean](proof/Yoshida.lean) proves order at least 2(k+1) with 2·3^k stages, exact order twelve at 486 stages and attainment of the order-eleven target at 905 stages. Regularity at that target remains open.
 
-The 486-stage composition argument and the numerical experiments use separate computations or mathematical arguments. The real root proofs use uniform upper bounds of 10⁻⁸⁴ for the center correction and 10⁻²⁷ for the derivative error. The sharper bounds in the paper use independent validated calculations.
+The experimental comparisons use separate numerical checks. The real root proofs use uniform upper bounds of 10⁻⁸⁴ for the center correction and 10⁻²⁷ for the derivative error. The sharper bounds in the paper use independent validated calculations.
 
 Finite proofs using `native_decide` trust Lean’s compiler and the native toolchain. The [proof guide](proof/README.md) details dependencies. OpenAI ChatGPT and Codex contributed substantially to mathematical reasoning, searches, implementation, verification and writing under Nicholas Oxford’s direction. Human review is partial. This preprint is offered for independent review.
 

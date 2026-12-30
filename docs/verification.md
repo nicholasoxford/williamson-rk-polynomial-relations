@@ -21,11 +21,11 @@ Start from a clean release. The root README gives the environment setup. Lean an
 | `python3 scripts/compare.py` | Prove that all five boxes violate a necessary identity for the direct splitting parametrization in the displayed order. |
 | `python3 scripts/averaged13.py` | Use the v1 2N-S6 coefficients. Enclose a five-variable root and verify all 37 averaged conditions by rational rank 129. |
 | `python3 scripts/shorter.py` | Enclose the sevenfold symmetric composition at 14 stages and verify all 37 conditions by rational rank 28. |
-| `python3 scripts/yoshida486.py` | Evaluate 7,813 order residuals with 1,536-bit intervals and exclude order thirteen by the chain. Section 7 proves the lower order bound by composition. |
+| `python3 scripts/yoshida486.py` | Evaluate 7,813 order residuals with 1,536-bit intervals and exclude order thirteen by the chain. [Lean](composition.md) independently proves the exact order by composition and interval arithmetic. |
 
 The [environment](../evidence/environment.txt) and [local replay](../evidence/verification.log) document the verification. The log combines runs of the individual checks. See [additional Lean theorems](../evidence/extended-lean.log) for the analytic, stability and inductive-tree results. Additional output files in certificates give small reference transcripts.
 
-The [post-release proofs](post-release.md) extend the archived result. See the [additional compiler output](../evidence/post-release.log), [short-method proofs](../evidence/short-lean.log) and [GitHub verification runs](https://github.com/nicholasoxford/williamson-rk-polynomial-relations/actions).
+The [post-release proofs](post-release.md) extend the archived result. See the [additional compiler output](../evidence/post-release.log), [short-method proofs](../evidence/short-lean.log), [composition proofs](../evidence/composition.log) and [GitHub verification runs](https://github.com/nicholasoxford/williamson-rk-polynomial-relations/actions).
 
 ## Which result is which?
 

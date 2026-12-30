@@ -1,0 +1,8 @@
+'Williamson.Rank.Stage.Tail.rank_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Rank.Stage.Tail.rank_905' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Rank.Stage.Tail.singular_905' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Williamson.Rank.Stage.Tail.singular_solution' depends on axioms: [propext,
+ Classical.choice,
+ Lean.ofReduceBool,
+ Lean.trustCompiler,
+ Quot.sound]

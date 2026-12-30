@@ -45,6 +45,7 @@ The last command compiles the proofs in an empty temporary directory, reports ax
 | ShortBase, ShortData, ShortPoly, ShortFixed, ShortFlow, ShortRelations, ShortChecks, ShortOrder, ShortFamilies | [13- and 14-stage existence proofs](../docs/short-methods.md) with real boxes and exact classical order six |
 | BoundedTree, PlanarSeries, PlanarTaylor, PlanarStep, GeneralOrder | Full tree criterion for the classical one-step estimate at arbitrary finite order |
 | Composition, TripleJump, Shift, Grading, Merge, RaiseOrder, NextChain, Yoshida | [Recursive order raising](../docs/composition.md), exact order twelve at 486 stages and attainment at 905 stages |
+| PaddingRank | Upper bound 972 for the rank of the retained map at the padded 905-stage solution |
 | Minors.lean | Separate compiled arithmetic check of all eleven modular minors |
 
 The main finite equivalence is Williamson.Certificate.order_reduction. At the largest truncation, order_eleven states that 1,808 distinct retained coordinates attain their exact targets if and only if all 3,047 coordinates do. This statement concerns the supplied tree table. The proof of polynomial_recovery constructs expressions whose variable type is restricted to retained entries. The syntax does not require expanding a large polynomial into monomials.

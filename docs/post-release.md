@@ -1,6 +1,6 @@
 # Lean results after v1.0.0
 
-The [archived preprint and software](https://doi.org/10.5281/zenodo.25770052) correspond to [commit e74db94](https://github.com/nicholasoxford/williamson-rk-polynomial-relations/tree/e74db94f5ba3e94806735173f9244d257955b80e). The paper, coefficient data and earlier proof sources are unchanged. The first 22 additional Lean modules strengthen the proof of the main results. Nine more cover the [two short methods](short-methods.md). Thirteen further modules prove the [tree criterion at arbitrary order and the recursive construction](composition.md). Cite the commit used when relying on these additions.
+The [archived preprint and software](https://doi.org/10.5281/zenodo.25770052) correspond to [commit e74db94](https://github.com/nicholasoxford/williamson-rk-polynomial-relations/tree/e74db94f5ba3e94806735173f9244d257955b80e). The paper, coefficient data and earlier proof sources are unchanged. The first 22 additional Lean modules strengthen the proof of the main results. Nine more cover the [two short methods](short-methods.md). The [tree criterion at arbitrary order and the recursive construction](composition.md) are proved in thirteen further modules. [PaddingRank](../proof/PaddingRank.lean) bounds the rank at the padded solution by 972. Cite the commit used when relying on these additions.
 
 ## From the tree equations to a norm estimate
 

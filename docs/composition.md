@@ -39,3 +39,17 @@ This proof works with every tree. Replacing them with a smaller set of independe
 The full tree criterion, the general order-raising proof, the order-twelve lower bound and the tree-level 905-stage witness use only the standard Lean axioms. [NextChain](../proof/NextChain.lean) additionally uses compiler-trusted integer arithmetic. It brackets all five positive outer scales by consecutive multiples of $10^{-120}$, replays the thirteen chain coordinates in both copies and bounds the next residual strictly between 0.09195 and 0.09196. The table-level result also uses compiler-trusted evaluation of the finite certificates.
 
 The separate [Arb script](../scripts/yoshida486.py) checks the residuals for 7,813 trees through order twelve. The proof of equality comes from the preceding order argument. The 905-stage witness establishes that the target is in the image. Whether the target has a full-rank preimage at that stage count remains open.
+
+## Why this 905-stage solution is singular
+
+The zero padding gives a concrete obstruction. At a stage with both coefficients zero the base state stays fixed. Its next increment equals the force at that state. Differentiate the position update in any direction of coefficient space. At the zero pair only the variation in the current $B_i$ contributes a new term. For a tail of zero pairs the force is the same in all these terms, so the entire tail enters through one scalar, the sum of its $B_i$ variations.
+
+[PaddingRank.lean](../proof/PaddingRank.lean) formalizes this argument for the derivative with respect to **all** coefficients of the long method. A prefix of $k$ stages with $k>0$ has $2k-1$ free entries. Here $k$ denotes the prefix length, independent of the recursion level above. With any number of appended zero pairs, the derivative factors through at most $2k$ dimensions. In particular, for the 486-stage prefix we have
+
+$$
+\operatorname{rank} D\Phi_{\rm retained} \leq 2\cdot486=972<1808.
+$$
+
+The bound applies to the specific padded point. It does not rule out a different solution with rank 1,808. The [generic rank theorem](post-release.md) establishes full rank on an open dense set of the ambient coefficient space. The exact order conditions restrict the coefficients to a much smaller set.
+
+The [axiom report](../evidence/padding-rank.log) separates the rank bound, which uses standard Lean axioms, from the combined statement about the supplied table, which uses compiler-trusted evaluation.

@@ -36,3 +36,6 @@ for file in StageRank RelationIdeal ExactSpecialization RationalElimination RawI
   lean -DwarningAsError=true -s 65536 -o "$out/$file.olean" "$PWD/$file.lean"
 done
 echo 'Verified sharp full-rank thresholds, the relation ideals and exact specialization.'
+echo 'Checking PaddingRank'
+lean -DwarningAsError=true -s 65536 -o "$out/PaddingRank.olean" "$PWD/PaddingRank.lean"
+echo 'Verified the rank bound at the padded order-eleven solution.'

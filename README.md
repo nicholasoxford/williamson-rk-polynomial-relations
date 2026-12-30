@@ -54,7 +54,7 @@ Rebuild the self-contained manuscript with two passes of `pdflatex Williamson.te
 - [DirectShear.lean](proof/DirectShear.lean) excludes the direct and averaged shear parametrizations throughout the five active cubes in the stated stage order.
 - [ShortOrder.lean](proof/ShortOrder.lean) and [ShortFamilies.lean](proof/ShortFamilies.lean) prove exact classical order six for real solutions in the two cited families at 13 and 14 stages.
 - [GeneralOrder.lean](proof/GeneralOrder.lean) proves the classical one-step criterion with the full set of tree conditions at any finite order. The polynomial reduction still has cutoff eleven.
-- [Yoshida.lean](proof/Yoshida.lean) proves order at least 2(k+1) with 2·3^k stages, exact order twelve at 486 stages and attainment of the order-eleven target at 905 stages. Regularity at that target remains open.
+- [Yoshida.lean](proof/Yoshida.lean) proves order at least 2(k+1) with 2·3^k stages, exact order twelve at 486 stages and attainment of the order-eleven target at 905 stages. [PaddingRank.lean](proof/PaddingRank.lean) bounds the rank at this particular padded solution by 972. Existence of a full-rank solution at that target remains open.
 
 The experimental comparisons use separate numerical checks. The real root proofs use uniform upper bounds of 10⁻⁸⁴ for the center correction and 10⁻²⁷ for the derivative error. The sharper bounds in the paper use independent validated calculations.
 
